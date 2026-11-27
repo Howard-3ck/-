@@ -1,0 +1,4321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>幼幼快樂運筆字帖產生器｜國字・名字・注音・英文・數字・運筆練習</title>
+  <meta name="description" content="專為學齡前幼兒設計的免費線上運筆與描紅字帖產生器，支援練習寫名字、運筆線條、ㄅㄆㄇ注音、國字筆順、ABC四線格與123數字，可一鍵A4列印或直接在平板螢幕描寫！" />
+
+  <!-- Google Fonts: Klee One (貼近教育部手寫楷體與注音)、Nunito (圓潤教材英數)、Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+/* ==========================================================================
+   幼幼快樂運筆字帖產生器 - 主樣式與 A4 精準向量列印樣式
+   ========================================================================== */
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-panel: #ffffff;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --secondary: #0ea5e9;
+  --touch-accent: #8b5cf6;
+  --touch-hover: #7c3aed;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-soft: #e2e8f0;
+  --grid-outer: #475569;
+  --grid-inner: #cbd5e1;
+  --fourline-top: #60a5fa;
+  --fourline-mid: #94a3b8;
+  --fourline-base: #fb7185;
+  --fourline-bot: #60a5fa;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-sheet: 0 12px 36px rgba(15, 23, 42, 0.14);
+  --font-ui: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-kaiti: 'Klee One', 'DFKai-SB', '標楷體', 'BiauKai', serif;
+  --font-en: 'Nunito', 'Comic Sans MS', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(circle at top left, #fff7ed 0%, #f0f9ff 50%, #f8fafc 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- 頂部導覽列 ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  font-size: 2rem;
+  background: #ffedd5;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 -2px 0 rgba(249, 115, 22, 0.2);
+}
+
+.brand h1 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+}
+
+.btn-touch {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.28);
+}
+
+.btn-touch:hover {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+}
+
+.btn-touch.active-mode {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* ---------- 螢幕描寫浮動工具列 ---------- */
+.touch-toolbar {
+  position: sticky;
+  top: 73px;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #faf5ff, #eff6ff, #fff7ed);
+  border-bottom: 2px solid #ddd6fe;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.1);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.toolbar-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 26px;
+  background: #cbd5e1;
+  margin: 0 4px;
+}
+
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: var(--swatch);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-swatch.rainbow {
+  background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+}
+
+.color-swatch.active {
+  transform: scale(1.22);
+  outline: 3px solid #1e293b;
+}
+
+.size-btn,
+.tool-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.size-btn.active,
+.tool-chip.active {
+  background: #6d28d9;
+  color: #fff;
+  border-color: #6d28d9;
+}
+
+.tool-chip.accent-blue {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+.tool-chip.accent-gold {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+/* ---------- 主工作區佈局 ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  align-items: start;
+}
+
+body.touch-mode-active .workspace {
+  grid-template-columns: 1fr;
+  max-width: 1020px;
+}
+
+body.touch-mode-active .control-panel {
+  display: none;
+}
+
+/* ---------- 左側控制面板 ---------- */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.step-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+/* 6種練習模式切換按鈕 */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mode-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-tab:hover {
+  border-color: #fdba74;
+  background: #fff7ed;
+}
+
+.mode-tab.active {
+  border-color: var(--primary);
+  background: #fff7ed;
+  color: #c2410c;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.14);
+}
+
+.tab-emoji {
+  font-size: 1.35rem;
+  line-height: 1.1;
+  font-family: var(--font-kaiti);
+  font-weight: 700;
+}
+
+/* 表單控制項 */
+.helper-text {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.chip-btn:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+.chip-btn.active {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #ffffff;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-group label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.field-group input[type="text"],
+.field-group textarea,
+.field-group select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  color: #0f172a;
+  transition: border-color 0.15s ease;
+}
+
+.field-group input:focus,
+.field-group textarea:focus,
+.field-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-icon {
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  background: #e0f2fe;
+}
+
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 運筆圖案勾選清單 */
+.pattern-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.pattern-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pattern-item:hover {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+/* 注音微調區 */
+.zhuyin-override-box {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+}
+
+.zhuyin-override-title {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.zhuyin-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zhuyin-edit-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.zhuyin-edit-char {
+  font-family: var(--font-kaiti);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.zhuyin-edit-input {
+  width: 56px;
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 2px;
+  font-family: var(--font-kaiti);
+}
+
+.zhuyin-edit-input:focus {
+  outline: none;
+  border-bottom-color: var(--primary);
+}
+
+/* 注音快速鍵盤 */
+.quick-char-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.char-key {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-family: var(--font-kaiti);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.char-key:hover {
+  background: #ffedd5;
+  border-color: #fb923c;
+}
+
+/* 拉桿與核取方塊 */
+.slider-group {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.slider-header label {
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.value-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.slider-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.toggles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: #334155;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* ---------- 右側 A4 預覽區 ---------- */
+.preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 24px;
+}
+
+.stage-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  max-width: 210mm;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tip-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.sheets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   標準 A4 字帖紙張 (210mm x 297mm)
+   ========================================================================== */
+.a4-sheet {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  height: 297mm;
+  background: #ffffff;
+  padding: 11mm 13mm 10mm;
+  box-shadow: var(--shadow-sheet);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 互動觸控描寫畫布覆蓋層 */
+.drawing-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+  touch-action: none;
+}
+
+body.touch-mode-active .drawing-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* 頁首標題與姓名描紅欄 */
+.sheet-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 3mm;
+  border-bottom: 2.2px solid #334155;
+  margin-bottom: 3.5mm;
+  flex-shrink: 0;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-title-icon {
+  font-size: 1.5rem;
+}
+
+.sheet-title {
+  font-family: var(--font-kaiti);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.06em;
+}
+
+.sheet-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.meta-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 34px;
+  border-bottom: 1.6px solid #475569;
+  padding: 0 6px;
+}
+
+.meta-date-line {
+  min-width: 105px;
+  font-family: var(--font-en);
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* 頁首姓名描紅小格子 */
+.header-name-boxes {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.header-name-cell {
+  width: 34px;
+  height: 34px;
+  border: 1.2px solid #64748b;
+  position: relative;
+  background: #ffffff;
+}
+
+/* 字帖主體練習列容器 */
+.sheet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* 單一練習區塊 (可包含分步筆順列 + 描寫格列) */
+.practice-row-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+/* 國字分步筆順分解列 */
+.stroke-steps-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 21px;
+  padding: 1px 4px;
+}
+
+.stroke-steps-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.stroke-step-mini {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #f8fafc;
+}
+
+/* 單行格子橫列 */
+.cells-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* 單一描寫單元 (可含主格 + 右側注音欄) */
+.practice-unit {
+  display: flex;
+  align-items: stretch;
+  border-top: 1.5px solid var(--grid-outer);
+  border-bottom: 1.5px solid var(--grid-outer);
+  border-right: 1.5px solid var(--grid-outer);
+  background: #ffffff;
+  position: relative;
+}
+
+.practice-unit:first-child {
+  border-left: 1.5px solid var(--grid-outer);
+}
+
+.practice-unit.clickable-demo {
+  cursor: pointer;
+}
+
+.practice-unit.clickable-demo:hover {
+  background: #fffbeb;
+}
+
+.main-cell-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 國字右側直式注音輔助欄 */
+.zhuyin-side-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px dashed #94a3b8;
+  padding: 2px 1px;
+  font-family: var(--font-kaiti);
+  color: #334155;
+  position: relative;
+  user-select: none;
+}
+
+.zhuyin-side-box.traced-zhuyin {
+  color: #94a3b8;
+}
+
+.zhuyin-phonetic-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.zhuyin-symbols {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.02;
+  font-weight: 600;
+}
+
+.zhuyin-tone {
+  font-size: 0.85em;
+  line-height: 1;
+  margin-left: 1px;
+}
+
+.zhuyin-neutral-dot {
+  font-size: 0.75em;
+  line-height: 0.6;
+  margin-bottom: 1px;
+}
+
+/* 數字練習的數量點點欄 */
+.number-dots-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px;
+  background: #f8fafc;
+  border: 1.2px solid #94a3b8;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+.count-dots-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.count-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #475569;
+  background: #ffffff;
+  display: inline-block;
+}
+
+/* 英文四線三格整行模式 */
+.fourline-row {
+  width: 100%;
+  border: 1.4px solid #64748b;
+  border-radius: 4px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* 運筆線條橫列 */
+.prewriting-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1.4px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 2px 8px;
+  background: #ffffff;
+}
+
+.prewriting-icon {
+  font-size: 1.45rem;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.prewriting-svg {
+  flex: 1;
+  display: block;
+}
+
+/* 頁尾互動獎勵與塗色區 */
+.sheet-footer {
+  margin-top: 2.5mm;
+  padding-top: 2.5mm;
+  border-top: 1.6px dashed #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.reward-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.reward-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reward-star-svg {
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.reward-star-svg:hover {
+  transform: scale(1.18);
+}
+
+.reward-star-svg.colored path {
+  fill: #facc15 !important;
+  stroke: #ca8a04 !important;
+}
+
+.stamp-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.stamp-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.8px dashed #94a3b8;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  position: relative;
+}
+
+.stamp-circle.stamped {
+  border: 2.5px solid #ef4444;
+  color: #ef4444;
+  background: rgba(254, 226, 226, 0.5);
+  font-weight: 900;
+  font-size: 0.78rem;
+  transform: rotate(-12deg);
+}
+
+/* ---------- 筆順彈窗 ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.btn-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hanzi-writer-box {
+  width: 210px;
+  height: 210px;
+  border: 2.5px solid #334155;
+  border-radius: 12px;
+  background:
+    linear-gradient(to right, transparent 49.5%, #e2e8f0 49.5%, #e2e8f0 50.5%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, #e2e8f0 49.5%, #e2e8f0 50.5%, transparent 50.5%),
+    #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.modal-info {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-zhuyin {
+  font-family: var(--font-kaiti);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.modal-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-feedback {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #16a34a;
+  min-height: 1.3em;
+}
+
+/* ---------- 慶祝紙花 ---------- */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 16px;
+  border-radius: 3px;
+  animation: confetti-fall 2.4s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(680deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- 響應式平板與手機 ---------- */
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .preview-stage {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 840px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+  }
+  .header-actions {
+    justify-content: stretch;
+  }
+  .header-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   A4 精準向量列印規則 (@media print)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace,
+  .preview-stage,
+  .sheets-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    gap: 0 !important;
+    overflow: visible !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+</style>
+
+  <!-- 第三方輕量字庫支援 (具備離線降級保護) -->
+  <!-- HanziWriter: 提供漢字筆順分解、起筆座標與筆順動畫 -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
+  <!-- pinyin-pro: 支援上萬繁體字與複姓破音字轉換注音 -->
+  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" defer></script>
+</head>
+<body>
+  <!-- 頂部導覽與模式切換列 (列印時自動隱藏) -->
+  <header class="app-header no-print">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🖍️</span>
+      <div>
+        <h1>幼幼快樂運筆字帖產生器</h1>
+        <p class="brand-sub">學齡前運筆・寫名字・注音・國字・ABC・123｜支援 A4 列印與平板直接描寫</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="btnToggleTouchMode" class="btn btn-touch" title="切換螢幕直接用手指或觸控筆描寫">
+        <span class="icon">🎨</span>
+        <span id="touchModeLabel">進入螢幕描寫模式</span>
+      </button>
+      <button type="button" id="btnDownloadImage" class="btn btn-secondary" title="將目前字帖與手寫筆跡存成圖片">
+        <span class="icon">🖼️</span>
+        <span>存成圖片</span>
+      </button>
+      <button type="button" id="btnPrint" class="btn btn-primary" title="列印 A4 練習單或另存為 PDF">
+        <span class="icon">🖨️</span>
+        <span>列印 / 存成 PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 螢幕觸控描寫專用浮動工具列 (進入描寫模式時顯示，列印隱藏) -->
+  <div id="touchToolbar" class="touch-toolbar no-print hidden" role="region" aria-label="描寫畫筆工具列">
+    <div class="toolbar-group">
+      <span class="toolbar-label">畫筆顏色：</span>
+      <button type="button" class="color-swatch active" data-color="#ef4444" style="--swatch:#ef4444" title="紅色"></button>
+      <button type="button" class="color-swatch" data-color="#2563eb" style="--swatch:#2563eb" title="藍色"></button>
+      <button type="button" class="color-swatch" data-color="#16a34a" style="--swatch:#16a34a" title="綠色"></button>
+      <button type="button" class="color-swatch" data-color="#9333ea" style="--swatch:#9333ea" title="紫色"></button>
+      <button type="button" class="color-swatch" data-color="#ea580c" style="--swatch:#ea580c" title="橘色"></button>
+      <button type="button" class="color-swatch" data-color="#1e293b" style="--swatch:#1e293b" title="鉛筆黑"></button>
+      <button type="button" class="color-swatch rainbow" data-color="rainbow" title="神奇彩虹筆"></button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group">
+      <span class="toolbar-label">粗細：</span>
+      <button type="button" class="size-btn" data-size="4" title="細筆">細</button>
+      <button type="button" class="size-btn active" data-size="8" title="適中">中</button>
+      <button type="button" class="size-btn" data-size="14" title="粗蠟筆">粗</button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group">
+      <button type="button" id="btnEraser" class="tool-chip" title="橡皮擦">🧽 橡皮擦</button>
+      <button type="button" id="btnUndo" class="tool-chip" title="復原上一筆">↩️ 復原</button>
+      <button type="button" id="btnClearCanvas" class="tool-chip" title="清除全部筆跡">🗑️ 重寫</button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-group">
+      <button type="button" id="btnSpeakSheet" class="tool-chip accent-blue" title="語音朗讀練習內容">🔊 唸給我聽</button>
+      <button type="button" id="btnCelebrate" class="tool-chip accent-gold" title="完成練習蓋好棒章">🌟 完成蓋章！</button>
+      <button type="button" id="btnExitTouch" class="tool-chip" title="返回編輯字帖內容">⚙️ 修改題目</button>
+    </div>
+  </div>
+
+  <!-- 主工作區：左側控制面板 + 右側即時 A4 預覽與描寫區 -->
+  <main class="workspace">
+    <!-- 左側設定側邊欄 (列印隱藏) -->
+    <aside id="controlPanel" class="control-panel no-print">
+      <!-- 1. 練習類型切換 -->
+      <section class="panel-card">
+        <h2 class="card-title"><span class="step-badge">1</span> 選擇練習模式</h2>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="prewriting" role="tab" aria-selected="true">
+            <span class="tab-emoji">〰️</span>
+            <span>運筆線條</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="name" role="tab" aria-selected="false">
+            <span class="tab-emoji">👶</span>
+            <span>練習寫名字</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="zhuyin" role="tab" aria-selected="false">
+            <span class="tab-emoji">ㄅ</span>
+            <span>注音符號</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="chinese" role="tab" aria-selected="false">
+            <span class="tab-emoji">國</span>
+            <span>國字練習</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="english" role="tab" aria-selected="false">
+            <span class="tab-emoji">Aa</span>
+            <span>英文字母</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="number" role="tab" aria-selected="false">
+            <span class="tab-emoji">123</span>
+            <span>數字練習</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 各模式專屬內容輸入與範本 -->
+      <section class="panel-card">
+        <h2 class="card-title"><span class="step-badge">2</span> 設定練習內容</h2>
+
+        <!-- (A) 運筆線條面板 -->
+        <div id="panel-prewriting" class="mode-panel">
+          <p class="helper-text">勾選要排入練習單的基礎運筆線條（適合 2～5 歲小肌肉控制訓練）：</p>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" data-prewriting-preset="beginner">🐣 幼幼初學 (直線/波浪)</button>
+            <button type="button" class="chip-btn" data-prewriting-preset="zigzag">⛰️ 轉折挑戰 (鋸齒/城牆)</button>
+            <button type="button" class="chip-btn" data-prewriting-preset="curves">🌀 曲線螺旋與圖形</button>
+            <button type="button" class="chip-btn active" data-prewriting-preset="all">🌈 綜合運筆大集合</button>
+          </div>
+          <div id="prewritingCheckboxes" class="pattern-checklist"></div>
+        </div>
+
+        <!-- (B) 練習寫名字面板 -->
+        <div id="panel-name" class="mode-panel hidden">
+          <div class="field-group">
+            <label for="childNameInput">小朋友的中文名字或英文小名：</label>
+            <div class="input-with-btn">
+              <input type="text" id="childNameInput" value="王小美" maxlength="20" placeholder="例如：陳宥廷、林子晴、Leo" />
+              <button type="button" id="btnSpeakName" class="btn-icon" title="唸出名字">🔊</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="namePracticeLayout">名字練習編排方式：</label>
+            <select id="namePracticeLayout">
+              <option value="char_then_full" selected>🌟 推薦：先逐字單獨練，最後幾行完整連寫名字</option>
+              <option value="full_repeat">📛 整頁連續重複寫完整名字（適合熟練連寫）</option>
+              <option value="char_only">🧩 每個字各佔數行放大練習（適合初學握筆）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="englishNicknameInput">加練英文名字（選填，會自動在下方加上四線格）：</label>
+            <input type="text" id="englishNicknameInput" value="" maxlength="20" placeholder="例如：Amy、Lucas（留空則純練中文名字）" />
+          </div>
+
+          <div id="nameZhuyinEditor" class="zhuyin-override-box">
+            <!-- 動態產生每個字的注音微調欄位，解決破音姓氏 -->
+          </div>
+        </div>
+
+        <!-- (C) 注音符號面板 -->
+        <div id="panel-zhuyin" class="mode-panel hidden">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" data-preset="zhuyin_initials1">ㄅㄆㄇㄈ～ㄍㄎㄏ</button>
+            <button type="button" class="chip-btn" data-preset="zhuyin_initials2">ㄐㄑㄒ～ㄓㄔㄕㄖ</button>
+            <button type="button" class="chip-btn" data-preset="zhuyin_initials3">ㄗㄘㄙ＋ㄧㄨㄩ</button>
+            <button type="button" class="chip-btn" data-preset="zhuyin_finals1">ㄚㄛㄜㄝ～ㄞㄟㄠㄡ</button>
+            <button type="button" class="chip-btn" data-preset="zhuyin_finals2">ㄢㄣㄤㄥㄦ</button>
+            <button type="button" class="chip-btn" data-preset="zhuyin_all">全部 37 個注音</button>
+          </div>
+          <div class="field-group">
+            <label for="zhuyinInput">自訂要練習的注音符號（可直接點選上方範本或自行輸入）：</label>
+            <textarea id="zhuyinInput" rows="2" placeholder="輸入 ㄅㄆㄇㄈ...">ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ</textarea>
+          </div>
+          <div id="zhuyinQuickPicker" class="quick-char-picker" aria-label="注音符號快速點選盤"></div>
+        </div>
+
+        <!-- (D) 國字練習面板 -->
+        <div id="panel-chinese" class="mode-panel hidden">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" data-preset="cn_numbers">一二三四五六七八九十</button>
+            <button type="button" class="chip-btn" data-preset="cn_basic">大小上下左右中人口手</button>
+            <button type="button" class="chip-btn" data-preset="cn_nature">日月水火木山石田土風</button>
+            <button type="button" class="chip-btn" data-preset="cn_family">爸媽我你早安好愛家寶</button>
+            <button type="button" class="chip-btn" data-preset="cn_animals">牛羊犬貓鳥魚蟲馬象兔</button>
+          </div>
+          <div class="field-group">
+            <label for="chineseInput">輸入要練習的國字（自動配注音與筆順，點擊單字可看筆順動畫）：</label>
+            <textarea id="chineseInput" rows="2" placeholder="請輸入國字，例如：一二三大小上下">一二三四五六七八九十</textarea>
+          </div>
+          <div id="chineseZhuyinEditor" class="zhuyin-override-box"></div>
+        </div>
+
+        <!-- (E) 英文字母面板 -->
+        <div id="panel-english" class="mode-panel hidden">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" data-preset="en_upper_ah">A～H 大寫</button>
+            <button type="button" class="chip-btn" data-preset="en_upper_ip">I～P 大寫</button>
+            <button type="button" class="chip-btn" data-preset="en_upper_qz">Q～Z 大寫</button>
+            <button type="button" class="chip-btn" data-preset="en_upper_all">A～Z 全部</button>
+            <button type="button" class="chip-btn" data-preset="en_lower_all">a～z 小寫</button>
+            <button type="button" class="chip-btn" data-preset="en_pair_ah">Aa Bb 大小寫配對</button>
+            <button type="button" class="chip-btn" data-preset="en_words">Apple Cat Dog 基礎單字</button>
+          </div>
+          <div class="field-group">
+            <label for="englishInput">輸入英文字母或單字（以空白分隔單字，或連續輸入字母）：</label>
+            <textarea id="englishInput" rows="2" placeholder="例如：ABCDEFGH 或 Apple Banana">ABCDEFGH</textarea>
+          </div>
+        </div>
+
+        <!-- (F) 數字練習面板 -->
+        <div id="panel-number" class="mode-panel hidden">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" data-preset="num_1_5">1～5 初學大數字</button>
+            <button type="button" class="chip-btn" data-preset="num_6_10">6～10 數字</button>
+            <button type="button" class="chip-btn" data-preset="num_0_9">0～9 完整數字</button>
+            <button type="button" class="chip-btn" data-preset="num_1_10">1～10 完整練習</button>
+            <button type="button" class="chip-btn" data-preset="num_11_20">11～20 進階雙位數</button>
+          </div>
+          <div class="field-group">
+            <label for="numberInput">輸入要練習的數字（用空白分隔可練雙位數如 10 11 12）：</label>
+            <textarea id="numberInput" rows="2" placeholder="例如：1 2 3 4 5 或 0123456789">1 2 3 4 5</textarea>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkShowCountDots" checked />
+            <span>顯示「數一數點點 / 小圖案」輔助幼兒建立數量概念 (0～10)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. 格線大小、描紅深淺與筆順設定 -->
+      <section class="panel-card">
+        <h2 class="card-title"><span class="step-badge">3</span> 格子大小與描紅輔助</h2>
+
+        <div class="grid-2col">
+          <div class="field-group">
+            <label for="cellSizeSelect">學齡前格子大小：</label>
+            <select id="cellSizeSelect">
+              <option value="xl">🐘 特大格 (約 2.8cm・2-4歲初學)</option>
+              <option value="lg" selected>🦁 大格子 (約 2.2cm・4-5歲推薦)</option>
+              <option value="md">🐰 標準大格 (約 1.8cm・5-6歲幼小銜接)</option>
+              <option value="sm">🐿️ 精緻格 (約 1.4cm・容納更多行)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="gridTypeSelect">格線樣式：</label>
+            <select id="gridTypeSelect">
+              <option value="auto" selected>✨ 依模式自動最佳化</option>
+              <option value="mi">米字格（對齊中心最清楚）</option>
+              <option value="tian">田字格（清爽十字輔助）</option>
+              <option value="box">方格（簡潔大框）</option>
+              <option value="fourline">英文四線三格</option>
+              <option value="none">無內格線</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="field-group">
+            <label for="rowFillMode">每行排列方式：</label>
+            <select id="rowFillMode">
+              <option value="repeat" selected>單字整行重複（每行專心練 1 個字）</option>
+              <option value="sequence">依序連續排列（適合詞語或全頁總複習）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="traceStyleSelect">描紅字體樣式：</label>
+            <select id="traceStyleSelect">
+              <option value="dashed" selected>虛線運筆描紅（幼兒最愛點線連接）</option>
+              <option value="solid">淺灰實心描紅（傳統楷體字帖）</option>
+              <option value="hollow">空心雙鉤字框（可塗色或描中心）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="traceCountRange">每行描紅格數：</label>
+            <span id="traceCountBadge" class="value-badge">全部描紅（學齡前推薦）</span>
+          </div>
+          <input type="range" id="traceCountRange" min="1" max="10" value="10" />
+          <div class="slider-hints">
+            <span>只描第 1 格</span>
+            <span>前幾格描紅＋後幾格自己寫</span>
+            <span>整行全部描紅</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="traceOpacityRange">描紅顏色深淺：</label>
+            <span id="traceOpacityBadge" class="value-badge">35% 適中</span>
+          </div>
+          <input type="range" id="traceOpacityRange" min="15" max="65" step="5" value="35" />
+        </div>
+
+        <div class="toggles-list">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkStartDot" checked />
+            <span>🔴 顯示「起筆紅點與方向箭頭」提示（幫助幼兒找準第一筆下筆處）</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkStrokeOrder" checked />
+            <span>1️⃣ 顯示「筆順分解列 / 筆畫順序編號」（國字顯示分步紅筆畫、英數注音標示順序）</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkShowZhuyin" checked />
+            <span>ㄅ 國字與名字旁顯示「標準注音符號」輔助格</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkFirstSolid" checked />
+            <span>⭐ 每行第 1 格顯示深色標準範字（讓孩子先看清楚字形再描）</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. 頁首姓名欄、日期與獎勵區 -->
+      <section class="panel-card">
+        <h2 class="card-title"><span class="step-badge">4</span> 頁首姓名欄與可愛獎勵區</h2>
+
+        <div class="field-group">
+          <label for="sheetTitleInput">練習單標題：</label>
+          <input type="text" id="sheetTitleInput" value="快樂運筆練習單" maxlength="24" placeholder="例如：快樂運筆練習單" />
+        </div>
+
+        <div class="grid-2col">
+          <div class="field-group">
+            <label for="headerNameInput">頁首小朋友姓名（選填）：</label>
+            <input type="text" id="headerNameInput" value="王小美" maxlength="12" placeholder="留空則顯示底線手寫欄" />
+          </div>
+          <div class="field-group">
+            <label for="rewardTypeSelect">頁尾互動獎勵區：</label>
+            <select id="rewardTypeSelect">
+              <option value="stars" selected>🌟 完成塗色 5 顆好棒星星＋蓋章格</option>
+              <option value="animals">🦁 可愛小動物集點塗色花園</option>
+              <option value="mood">😊 小朋友自我心情評量＋家長鼓勵</option>
+              <option value="none">不顯示頁尾獎勵區（留更多空間給格子）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggles-list">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkTraceHeaderName" checked />
+            <span>✨ 將右上角「姓名欄」變成淺色描紅字（每次寫練習單都順便練寫自己的名字！）</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkShowDate" checked />
+            <span>📅 顯示日期欄（方便家長與老師記錄成長軌跡）</span>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右側 A4 紙張預覽與互動描寫區 -->
+    <section class="preview-stage" aria-label="A4 練習字帖預覽區">
+      <div class="stage-hint no-print">
+        <span id="pageCountHint">📄 A4 標準尺寸預覽（列印時請在印表機設定勾選「背景圖形」並設邊界為「無」）</span>
+        <span class="tip-pill">💡 點擊國字範字可看「動態筆順動畫」與發音！</span>
+      </div>
+
+      <!-- 支援單頁或多頁 A4 紙張容器 -->
+      <div id="sheetsContainer" class="sheets-container">
+        <!-- 由 generator.js 即時渲染一頁或多頁 .a4-sheet -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 國字動態筆順與發音互動彈窗 (列印隱藏) -->
+  <div id="strokeModal" class="modal-backdrop no-print hidden" role="dialog" aria-modal="true" aria-labelledby="modalCharTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalCharTitle">筆順動畫小教室</h3>
+        <button type="button" id="btnCloseModal" class="btn-close" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="hanziWriterTarget" class="hanzi-writer-box"></div>
+        <div class="modal-info">
+          <div id="modalZhuyinBadge" class="modal-zhuyin"></div>
+          <p id="modalStrokeCount" class="modal-meta"></p>
+          <div class="modal-actions">
+            <button type="button" id="btnReplayStroke" class="btn btn-primary">▶️ 重播筆順動畫</button>
+            <button type="button" id="btnQuizStroke" class="btn btn-touch">✍️ 互動跟著描一次</button>
+            <button type="button" id="btnSpeakModalChar" class="btn btn-secondary">🔊 聽發音</button>
+          </div>
+          <p id="modalQuizFeedback" class="quiz-feedback"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 慶祝紙花特效容器 -->
+  <div id="confettiContainer" class="confetti-container no-print" aria-hidden="true"></div>
+  <script>
+/* === js/data.js === */
+/* ==========================================================================
+   data.js - 內建幼教範本題庫、台灣標準注音轉換與常見姓氏/國字字典
+   ========================================================================== */
+
+window.WorksheetData = (() => {
+  // 37 個標準注音符號
+  const ALL_ZHUYIN = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ';
+
+  // 預設題庫範本
+  const PRESETS = {
+    // 注音符號
+    zhuyin_initials1: 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ',
+    zhuyin_initials2: 'ㄐㄑㄒㄓㄔㄕㄖ',
+    zhuyin_initials3: 'ㄗㄘㄙㄧㄨㄩ',
+    zhuyin_finals1: 'ㄚㄛㄜㄝㄞㄟㄠㄡ',
+    zhuyin_finals2: 'ㄢㄣㄤㄥㄦ',
+    zhuyin_all: ALL_ZHUYIN,
+
+    // 學齡前基礎國字
+    cn_numbers: '一二三四五六七八九十',
+    cn_basic: '大小上下左右中人口手',
+    cn_nature: '日月水火木山石田土風',
+    cn_family: '爸媽我你早安好愛家寶',
+    cn_animals: '牛羊犬貓鳥魚蟲馬象兔',
+
+    // 英文字母與單字
+    en_upper_ah: 'ABCDEFGH',
+    en_upper_ip: 'IJKLMNOP',
+    en_upper_qz: 'QRSTUVWXYZ',
+    en_upper_all: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    en_lower_all: 'abcdefghijklmnopqrstuvwxyz',
+    en_pair_ah: 'Aa Bb Cc Dd Ee Ff Gg Hh',
+    en_words: 'Apple Bird Cat Dog Egg Fish',
+
+    // 數字
+    num_1_5: '1 2 3 4 5',
+    num_6_10: '6 7 8 9 10',
+    num_0_9: '0 1 2 3 4 5 6 7 8 9',
+    num_1_10: '1 2 3 4 5 6 7 8 9 10',
+    num_11_20: '11 12 13 14 15 16 17 18 19 20'
+  };
+
+  // 注音符號語音朗讀對照（讓瀏覽器 TTS 唸出標準台灣注音讀法）
+  const ZHUYIN_SPEECH = {
+    'ㄅ': '玻', 'ㄆ': '坡', 'ㄇ': '摸', 'ㄈ': '佛',
+    'ㄉ': '得', 'ㄊ': '特', 'ㄋ': '呢', 'ㄌ': '勒',
+    'ㄍ': '哥', 'ㄎ': '科', 'ㄏ': '喝',
+    'ㄐ': '基', 'ㄑ': '欺', 'ㄒ': '希',
+    'ㄓ': '知', 'ㄔ': '蚩', 'ㄕ': '詩', 'ㄖ': '日',
+    'ㄗ': '資', 'ㄘ': '雌', 'ㄙ': '思',
+    'ㄧ': '衣', 'ㄨ': '屋', 'ㄩ': '迂',
+    'ㄚ': '阿', 'ㄛ': '喔', 'ㄜ': '鵝', 'ㄝ': '耶',
+    'ㄞ': '哀', 'ㄟ': '欸', 'ㄠ': '熬', 'ㄡ': '歐',
+    'ㄢ': '安', 'ㄣ': '恩', 'ㄤ': '骯', 'ㄥ': '鞥', 'ㄦ': '兒'
+  };
+
+  // 台灣常見姓氏、幼兒名字常用字與國語正音內建字典（離線可用，亦修正兩岸讀音差異）
+  const BUILTIN_ZHUYIN_DICT = {
+    // 基礎數字與方位
+    '一': 'ㄧ', '二': 'ㄦˋ', '三': 'ㄙㄢ', '四': 'ㄙˋ', '五': 'ㄨˇ',
+    '六': 'ㄌㄧㄡˋ', '七': 'ㄑㄧ', '八': 'ㄅㄚ', '九': 'ㄐㄧㄡˇ', '十': 'ㄕˊ',
+    '百': 'ㄅㄞˇ', '千': 'ㄑㄧㄢ', '萬': 'ㄨㄢˋ', '零': 'ㄌㄧㄥˊ',
+    '大': 'ㄉㄚˋ', '小': 'ㄒㄧㄠˇ', '上': 'ㄕㄤˋ', '下': 'ㄒㄧㄚˋ',
+    '左': 'ㄗㄨㄛˇ', '右': 'ㄧㄡˋ', '中': 'ㄓㄨㄥ', '內': 'ㄋㄟˋ', '外': 'ㄨㄞˋ',
+    '前': 'ㄑㄧㄢˊ', '後': 'ㄏㄡˋ', '多': 'ㄉㄨㄛ', '少': 'ㄕㄠˇ',
+
+    // 人體與家人生活
+    '人': 'ㄖㄣˊ', '口': 'ㄎㄡˇ', '手': 'ㄕㄡˇ', '足': 'ㄗㄨˊ', '目': 'ㄇㄨˋ',
+    '耳': 'ㄦˇ', '心': 'ㄒㄧㄣ', '牙': 'ㄧㄚˊ', '頭': 'ㄊㄡˊ', '面': 'ㄇㄧㄢˋ',
+    '爸': 'ㄅㄚˋ', '媽': 'ㄇㄚ', '爺': 'ㄧㄝˊ', '奶': 'ㄋㄞˇ', '哥': 'ㄍㄜ',
+    '姊': 'ㄗˇ', '姐': 'ㄐㄧㄝˇ', '弟': 'ㄉㄧˋ', '妹': 'ㄇㄟˋ',
+    '我': 'ㄨㄛˇ', '你': 'ㄋㄧˇ', '您': 'ㄋㄧㄣˊ', '他': 'ㄊㄚ', '她': 'ㄊㄚ',
+    '早': 'ㄗㄠˇ', '安': 'ㄢ', '好': 'ㄏㄠˇ', '愛': 'ㄞˋ', '家': 'ㄐㄧㄚ',
+    '寶': 'ㄅㄠˇ', '貝': 'ㄅㄟˋ', '乖': 'ㄍㄨㄞ', '棒': 'ㄅㄤˋ', '笑': 'ㄒㄧㄠˋ',
+    '友': 'ㄧㄡˇ', '和': 'ㄏㄜˊ', '髮': 'ㄈㄚˇ', '企': 'ㄑㄧˋ', '鵝': 'ㄜˊ',
+
+    // 自然與動物
+    '日': 'ㄖˋ', '月': 'ㄩㄝˋ', '水': 'ㄕㄨㄟˇ', '火': 'ㄏㄨㄛˇ', '木': 'ㄇㄨˋ',
+    '山': 'ㄕㄢ', '石': 'ㄕˊ', '田': 'ㄊㄧㄢˊ', '土': 'ㄊㄨˇ', '風': 'ㄈㄥ',
+    '雨': 'ㄩˇ', '雲': 'ㄩㄣˊ', '天': 'ㄊㄧㄢ', '地': 'ㄉㄧˋ', '花': 'ㄏㄨㄚ',
+    '草': 'ㄘㄠˇ', '樹': 'ㄕㄨˋ', '葉': 'ㄧㄝˋ', '星': 'ㄒㄧㄥ', '光': 'ㄍㄨㄤ',
+    '春': 'ㄔㄨㄣ', '夏': 'ㄒㄧㄚˋ', '秋': 'ㄑㄧㄡ', '冬': 'ㄉㄨㄥ',
+    '牛': 'ㄋㄧㄡˊ', '羊': 'ㄧㄤˊ', '犬': 'ㄑㄩㄢˇ', '狗': 'ㄍㄡˇ', '貓': 'ㄇㄠ',
+    '鳥': 'ㄋㄧㄠˇ', '魚': 'ㄩˊ', '蟲': 'ㄔㄨㄥˊ', '馬': 'ㄇㄚˇ', '象': 'ㄒㄧㄤˋ',
+    '兔': 'ㄊㄨˋ', '虎': 'ㄏㄨˇ', '龍': 'ㄌㄨㄥˊ', '雞': 'ㄐㄧ', '鴨': 'ㄧㄚ',
+    '熊': 'ㄒㄩㄥˊ', '獅': 'ㄕ', '鹿': 'ㄌㄨˋ', '蛙': 'ㄨㄚ', '龜': 'ㄍㄨㄟ',
+
+    // 台灣百大姓氏（特別標準姓氏讀音）
+    '陳': 'ㄔㄣˊ', '林': 'ㄌㄧㄣˊ', '黃': 'ㄏㄨㄤˊ', '張': 'ㄓㄤ', '李': 'ㄌㄧˇ',
+    '王': 'ㄨㄤˊ', '吳': 'ㄨˊ', '劉': 'ㄌㄧㄡˊ', '蔡': 'ㄘㄞˋ', '楊': 'ㄧㄤˊ',
+    '許': 'ㄒㄩˇ', '鄭': 'ㄓㄥˋ', '謝': 'ㄒㄧㄝˋ', '郭': 'ㄍㄨㄛ', '洪': 'ㄏㄨㄥˊ',
+    '曾': 'ㄗㄥ', '邱': 'ㄑㄧㄡ', '廖': 'ㄌㄧㄠˋ', '賴': 'ㄌㄞˋ', '周': 'ㄓㄡ',
+    '徐': 'ㄒㄩˊ', '蘇': 'ㄙㄨ', '莊': 'ㄓㄨㄤ', '呂': 'ㄌㄩˇ', '江': 'ㄐㄧㄤ',
+    '何': 'ㄏㄜˊ', '蕭': 'ㄒㄧㄠ', '羅': 'ㄌㄨㄛˊ', '高': 'ㄍㄠ', '簡': 'ㄐㄧㄢˇ',
+    '朱': 'ㄓㄨ', '鍾': 'ㄓㄨㄥ', '施': 'ㄕ', '游': 'ㄧㄡˊ', '詹': 'ㄓㄢ',
+    '沈': 'ㄕㄣˇ', '彭': 'ㄆㄥˊ', '胡': 'ㄏㄨˊ', '余': 'ㄩˊ', '盧': 'ㄌㄨˊ',
+    '潘': 'ㄆㄢ', '顏': 'ㄧㄢˊ', '梁': 'ㄌㄧㄤˊ', '趙': 'ㄓㄠˋ', '柯': 'ㄎㄜ',
+    '翁': 'ㄨㄥ', '魏': 'ㄨㄟˋ', '方': 'ㄈㄤ', '孫': 'ㄙㄨㄣ', '戴': 'ㄉㄞˋ',
+    '范': 'ㄈㄢˋ', '宋': 'ㄙㄨㄥˋ', '鄧': 'ㄉㄥˋ', '杜': 'ㄉㄨˋ', '侯': 'ㄏㄡˊ',
+    '曹': 'ㄘㄠˊ', '薛': 'ㄒㄩㄝ', '傅': 'ㄈㄨˋ', '丁': 'ㄉㄧㄥ', '溫': 'ㄨㄣ',
+    '紀': 'ㄐㄧˋ', '蔣': 'ㄐㄧㄤˇ', '歐': 'ㄡ', '藍': 'ㄌㄢˊ', '連': 'ㄌㄧㄢˊ',
+    '唐': 'ㄊㄤˊ', '董': 'ㄉㄨㄥˇ', '卓': 'ㄓㄨㄛˊ', '程': 'ㄔㄥˊ', '姚': 'ㄧㄠˊ',
+    '康': 'ㄎㄤ', '馮': 'ㄈㄥˊ', '古': 'ㄍㄨˇ', '姜': 'ㄐㄧㄤ', '湯': 'ㄊㄤ',
+    '汪': 'ㄨㄤ', '白': 'ㄅㄞˊ', '涂': 'ㄊㄨˊ', '鄒': 'ㄗㄡ', '巫': 'ㄨ',
+    '尤': 'ㄧㄡˊ', '鐘': 'ㄓㄨㄥ', '龔': 'ㄍㄨㄥ', '嚴': 'ㄧㄢˊ', '韓': 'ㄏㄢˊ',
+    '袁': 'ㄩㄢˊ', '金': 'ㄐㄧㄣ', '童': 'ㄊㄨㄥˊ', '陸': 'ㄌㄨˋ', '柳': 'ㄌㄧㄡˇ',
+    '單': 'ㄕㄢˋ', '區': 'ㄡ', '查': 'ㄓㄚ', '解': 'ㄒㄧㄝˋ', '仇': 'ㄑㄧㄡˊ',
+
+    // 幼兒名字高頻用字
+    '美': 'ㄇㄟˇ', '明': 'ㄇㄧㄥˊ', '華': 'ㄏㄨㄚˊ', '文': 'ㄨㄣˊ', '宇': 'ㄩˇ',
+    '軒': 'ㄒㄩㄢ', '宥': 'ㄧㄡˋ', '廷': 'ㄊㄧㄥˊ', '子': 'ㄗˇ', '晴': 'ㄑㄧㄥˊ',
+    '品': 'ㄆㄧㄣˇ', '妍': 'ㄧㄢˊ', '語': 'ㄩˇ', '恩': 'ㄣ', '睿': 'ㄖㄨㄟˋ',
+    '承': 'ㄔㄥˊ', '詠': 'ㄩㄥˇ', '欣': 'ㄒㄧㄣ', '怡': 'ㄧˊ', '豪': 'ㄏㄠˊ',
+    '樂': 'ㄌㄜˋ', '辰': 'ㄔㄣˊ', '希': 'ㄒㄧ', '沐': 'ㄇㄨˋ', '苡': 'ㄧˇ',
+    '菲': 'ㄈㄟ', '芷': 'ㄓˇ', '彤': 'ㄊㄨㄥˊ', '芯': 'ㄒㄧㄣ', '甯': 'ㄋㄧㄥˊ',
+    '澄': 'ㄔㄥˊ', '碩': 'ㄕㄨㄛˋ', '柏': 'ㄅㄛˊ', '睿': 'ㄖㄨㄟˋ', '宸': 'ㄔㄣˊ',
+    '澤': 'ㄗㄜˊ', '謙': 'ㄑㄧㄢ', '諾': 'ㄋㄨㄛˋ', '唯': 'ㄨㄟˊ', '晨': 'ㄔㄣˊ',
+    '曦': 'ㄒㄧ', '熙': 'ㄒㄧ', '涵': 'ㄏㄢˊ', '潔': 'ㄐㄧㄝˊ', '萱': 'ㄒㄩㄢ',
+    '瑄': 'ㄒㄩㄢ', '瑜': 'ㄩˊ', '庭': 'ㄊㄧㄥˊ', '瑋': 'ㄨㄟˇ', '哲': 'ㄓㄜˊ',
+    '凱': 'ㄎㄞˇ', '翔': 'ㄒㄧㄤˊ', '鈞': 'ㄐㄩㄣ', '皓': 'ㄏㄠˋ', '杰': 'ㄐㄧㄝˊ',
+    '羽': 'ㄩˇ', '喬': 'ㄑㄧㄠˊ', '巧': 'ㄑㄧㄠˇ', '可': 'ㄎㄜˇ', '柔': 'ㄖㄡˊ'
+  };
+
+  // 姓氏破音特例（當位於名字第 1 字時優先採用）
+  const SURNAME_OVERRIDES = {
+    '曾': 'ㄗㄥ',
+    '單': 'ㄕㄢˋ',
+    '區': 'ㄡ',
+    '查': 'ㄓㄚ',
+    '解': 'ㄒㄧㄝˋ',
+    '仇': 'ㄑㄧㄡˊ',
+    '朴': 'ㄆㄧㄠˊ',
+    '褚': 'ㄔㄨˇ',
+    '樂': 'ㄩㄝˋ',
+    '華': 'ㄏㄨㄚˋ',
+    '任': 'ㄖㄣˊ',
+    '紀': 'ㄐㄧˋ'
+  };
+
+  // 漢語拼音轉台灣標準注音對照表 (用於搭配 pinyin-pro 支援上萬繁體字)
+  const INITIAL_MAP = {
+    b: 'ㄅ', p: 'ㄆ', m: 'ㄇ', f: 'ㄈ',
+    d: 'ㄉ', t: 'ㄊ', n: 'ㄋ', l: 'ㄌ',
+    g: 'ㄍ', k: 'ㄎ', h: 'ㄏ',
+    j: 'ㄐ', q: 'ㄑ', x: 'ㄒ',
+    zh: 'ㄓ', ch: 'ㄔ', sh: 'ㄕ', r: 'ㄖ',
+    z: 'ㄗ', c: 'ㄘ', s: 'ㄙ'
+  };
+
+  const FINAL_MAP = {
+    a: 'ㄚ', o: 'ㄛ', e: 'ㄜ', ê: 'ㄝ',
+    ai: 'ㄞ', ei: 'ㄟ', ao: 'ㄠ', ou: 'ㄡ',
+    an: 'ㄢ', en: 'ㄣ', ang: 'ㄤ', eng: 'ㄥ', er: 'ㄦ',
+    i: 'ㄧ', ia: 'ㄧㄚ', io: 'ㄧㄛ', ie: 'ㄧㄝ', iai: 'ㄧㄞ',
+    iao: 'ㄧㄠ', iu: 'ㄧㄡ', iou: 'ㄧㄡ',
+    ian: 'ㄧㄢ', in: 'ㄧㄣ', iang: 'ㄧㄤ', ing: 'ㄧㄥ',
+    u: 'ㄨ', ua: 'ㄨㄚ', uo: 'ㄨㄛ', uai: 'ㄨㄞ',
+    ui: 'ㄨㄟ', uei: 'ㄨㄟ', uan: 'ㄨㄢ', un: 'ㄨㄣ', uen: 'ㄨㄣ',
+    uang: 'ㄨㄤ', ong: 'ㄨㄥ', ueng: 'ㄨㄥ',
+    ü: 'ㄩ', v: 'ㄩ', üe: 'ㄩㄝ', ve: 'ㄩㄝ',
+    üan: 'ㄩㄢ', van: 'ㄩㄢ', ün: 'ㄩㄣ', vn: 'ㄩㄣ', iong: 'ㄩㄥ'
+  };
+
+  const WHOLE_SYLLABLE_MAP = {
+    zhi: 'ㄓ', chi: 'ㄔ', shi: 'ㄕ', ri: 'ㄖ',
+    zi: 'ㄗ', ci: 'ㄘ', si: 'ㄙ',
+    yi: 'ㄧ', ya: 'ㄧㄚ', yo: 'ㄧㄛ', ye: 'ㄧㄝ', yai: 'ㄧㄞ',
+    yao: 'ㄧㄠ', you: 'ㄧㄡ', yan: 'ㄧㄢ', yin: 'ㄧㄣ',
+    yang: 'ㄧㄤ', ying: 'ㄧㄥ', yong: 'ㄩㄥ',
+    wu: 'ㄨ', wa: 'ㄨㄚ', wo: 'ㄨㄛ', wai: 'ㄨㄞ', wei: 'ㄨㄟ',
+    wan: 'ㄨㄢ', wen: 'ㄨㄣ', wang: 'ㄨㄤ', weng: 'ㄨㄥ',
+    yu: 'ㄩ', yue: 'ㄩㄝ', yuan: 'ㄩㄢ', yun: 'ㄩㄣ',
+    er: 'ㄦ', hm: 'ㄏㄇ', hng: 'ㄏㄥ', m: 'ㄇ', n: 'ㄋ', ng: 'ㄥ'
+  };
+
+  const TONE_MAP = {
+    '1': '',
+    '2': 'ˊ',
+    '3': 'ˇ',
+    '4': 'ˋ',
+    '5': '˙',
+    '0': '˙'
+  };
+
+  /**
+   * 將單一帶數字聲調的漢語拼音 (例如 "xiao3", "zeng1", "nv3") 轉為台灣注音
+   */
+  function pinyinToZhuyin(rawPinyin) {
+    if (!rawPinyin) return '';
+    let s = rawPinyin.trim().toLowerCase();
+    let toneNum = '1';
+    const m = s.match(/([0-5])$/);
+    if (m) {
+      toneNum = m[1];
+      s = s.slice(0, -1);
+    }
+    const toneMark = TONE_MAP[toneNum] || '';
+
+    // 整體認讀音節
+    if (WHOLE_SYLLABLE_MAP[s]) {
+      const base = WHOLE_SYLLABLE_MAP[s];
+      return toneMark === '˙' ? '˙' + base : base + toneMark;
+    }
+
+    // 拆解聲母與韻母
+    let initial = '';
+    let rest = s;
+    for (const ini of ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's']) {
+      if (s.startsWith(ini)) {
+        initial = ini;
+        rest = s.slice(ini.length);
+        break;
+      }
+    }
+
+    // j, q, x 後面的 u 實際上是 ü
+    if ((initial === 'j' || initial === 'q' || initial === 'x') && rest.startsWith('u')) {
+      rest = 'ü' + rest.slice(1);
+    }
+
+    const zIni = INITIAL_MAP[initial] || '';
+    const zFin = FINAL_MAP[rest] || '';
+    const combined = zIni + zFin;
+    if (!combined) return '';
+
+    return toneMark === '˙' ? '˙' + combined : combined + toneMark;
+  }
+
+  /**
+   * 查詢單一中文字的注音（支援手動覆寫、姓氏特例、內建台灣字庫、pinyin-pro 擴充）
+   */
+  function getCharZhuyin(char, options = {}) {
+    const { isSurname = false, overrides = {} } = options;
+    if (!char) return '';
+    if (overrides[char]) return overrides[char];
+    if (isSurname && SURNAME_OVERRIDES[char]) return SURNAME_OVERRIDES[char];
+    if (BUILTIN_ZHUYIN_DICT[char]) return BUILTIN_ZHUYIN_DICT[char];
+
+    // 若 pinyin-pro 已載入，動態轉換繁體漢字
+    if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+      try {
+        const py = window.pinyinPro.pinyin(char, {
+          toneType: 'num',
+          type: 'array',
+          mode: isSurname ? 'surname' : 'normal'
+        });
+        if (py && py[0] && py[0] !== char) {
+          const zy = pinyinToZhuyin(py[0]);
+          if (zy) return zy;
+        }
+      } catch (_) {
+        // 忽略轉換錯誤，回傳空字串
+      }
+    }
+    return '';
+  }
+
+  /**
+   * 拆解注音字串為直式排版結構：{ neutral: boolean, symbols: string[], tone: string }
+   */
+  function parseZhuyinParts(zhuyinStr) {
+    if (!zhuyinStr) return { neutral: false, symbols: [], tone: '' };
+    let clean = zhuyinStr.trim();
+    let neutral = false;
+    let tone = '';
+
+    if (clean.includes('˙')) {
+      neutral = true;
+      clean = clean.replace(/˙/g, '');
+    }
+    for (const t of ['ˊ', 'ˇ', 'ˋ']) {
+      if (clean.includes(t)) {
+        tone = t;
+        clean = clean.replace(new RegExp(t, 'g'), '');
+        break;
+      }
+    }
+
+    const symbols = Array.from(clean).filter((ch) => ALL_ZHUYIN.includes(ch));
+    return { neutral, symbols, tone };
+  }
+
+  function isChineseChar(ch) {
+    return /[\u4e00-\u9fff\u3400-\u4dbf]/.test(ch);
+  }
+
+  function isZhuyinChar(ch) {
+    return ALL_ZHUYIN.includes(ch);
+  }
+
+  return {
+    ALL_ZHUYIN,
+    PRESETS,
+    ZHUYIN_SPEECH,
+    getCharZhuyin,
+    parseZhuyinParts,
+    pinyinToZhuyin,
+    isChineseChar,
+    isZhuyinChar
+  };
+})();
+
+
+/* === js/strokes.js === */
+/* ==========================================================================
+   strokes.js - 學齡前基礎運筆線條、英數單線教材字庫、注音起筆座標與漢字筆順載入器
+   ========================================================================== */
+
+window.StrokeLibrary = (() => {
+  /* ------------------------------------------------------------------------
+     1. 學齡前基礎運筆線條圖庫 (10 種經典幼教運筆圖形)
+     回傳陣列：每條線段包含 { d, startX, startY, angle }，座標空間為 0..W x 0..H
+     ------------------------------------------------------------------------ */
+  const PREWRITING_PATTERNS = [
+    {
+      id: 'hline',
+      name: '小汽車直線前進',
+      startIcon: '🚗',
+      endIcon: '🏁',
+      groups: ['beginner', 'all'],
+      build(W, H) {
+        const y = H / 2;
+        return [{ d: `M 24 ${y} L ${W - 24} ${y}`, startX: 24, startY: y, angle: 0 }];
+      }
+    },
+    {
+      id: 'vline',
+      name: '小雨滴直直落',
+      startIcon: '🌧️',
+      endIcon: '🌱',
+      groups: ['beginner', 'all'],
+      build(W, H) {
+        const items = [];
+        const count = 9;
+        const padX = 36;
+        const step = (W - padX * 2) / (count - 1);
+        for (let i = 0; i < count; i++) {
+          const x = Math.round(padX + i * step);
+          items.push({ d: `M ${x} 14 L ${x} ${H - 14}`, startX: x, startY: 14, angle: 90 });
+        }
+        return items;
+      }
+    },
+    {
+      id: 'slant',
+      name: '斜線溜滑梯',
+      startIcon: '🛝',
+      endIcon: '⭐',
+      groups: ['beginner', 'zigzag', 'all'],
+      build(W, H) {
+        const items = [];
+        const count = 8;
+        const padX = 34;
+        const dx = 22;
+        const step = (W - padX * 2 - dx) / (count - 1);
+        for (let i = 0; i < count; i++) {
+          const x1 = Math.round(padX + i * step + (i % 2 === 0 ? 0 : dx));
+          const x2 = Math.round(padX + i * step + (i % 2 === 0 ? dx : 0));
+          const ang = (Math.atan2(H - 28, x2 - x1) * 180) / Math.PI;
+          items.push({ d: `M ${x1} 14 L ${x2} ${H - 14}`, startX: x1, startY: 14, angle: ang });
+        }
+        return items;
+      }
+    },
+    {
+      id: 'wave',
+      name: '小魚大海波浪線',
+      startIcon: '🐟',
+      endIcon: '🐚',
+      groups: ['beginner', 'curves', 'all'],
+      build(W, H) {
+        const startX = 24;
+        const endX = W - 24;
+        const midY = H / 2;
+        const amp = H * 0.34;
+        const segs = 6;
+        const segW = (endX - startX) / segs;
+        let d = `M ${startX} ${midY}`;
+        for (let i = 0; i < segs; i++) {
+          const x0 = startX + i * segW;
+          const xMid = x0 + segW / 2;
+          const x1 = x0 + segW;
+          const dir = i % 2 === 0 ? -1 : 1;
+          d += ` Q ${xMid.toFixed(1)} ${(midY + dir * amp * 1.45).toFixed(1)}, ${x1.toFixed(1)} ${midY}`;
+        }
+        return [{ d, startX, startY: midY, angle: -42 }];
+      }
+    },
+    {
+      id: 'zigzag',
+      name: '爬上高山鋸齒線',
+      startIcon: '🧗',
+      endIcon: '🏔️',
+      groups: ['zigzag', 'all'],
+      build(W, H) {
+        const startX = 24;
+        const endX = W - 24;
+        const topY = 14;
+        const botY = H - 14;
+        const peaks = 7;
+        const halfW = (endX - startX) / (peaks * 2);
+        let d = `M ${startX} ${botY}`;
+        for (let i = 0; i < peaks; i++) {
+          const px = startX + (i * 2 + 1) * halfW;
+          const nx = startX + (i * 2 + 2) * halfW;
+          d += ` L ${px.toFixed(1)} ${topY} L ${nx.toFixed(1)} ${botY}`;
+        }
+        const ang = (Math.atan2(topY - botY, halfW) * 180) / Math.PI;
+        return [{ d, startX, startY: botY, angle: ang }];
+      }
+    },
+    {
+      id: 'castle',
+      name: '機器人方波城牆',
+      startIcon: '🤖',
+      endIcon: '🔋',
+      groups: ['zigzag', 'all'],
+      build(W, H) {
+        const startX = 24;
+        const endX = W - 24;
+        const topY = 16;
+        const botY = H - 16;
+        const units = 6;
+        const uW = (endX - startX) / units;
+        let d = `M ${startX} ${botY}`;
+        for (let i = 0; i < units; i++) {
+          const x0 = startX + i * uW;
+          const xMid = x0 + uW / 2;
+          const x1 = x0 + uW;
+          d += ` L ${x0.toFixed(1)} ${topY} L ${xMid.toFixed(1)} ${topY} L ${xMid.toFixed(1)} ${botY} L ${x1.toFixed(1)} ${botY}`;
+        }
+        return [{ d, startX, startY: botY, angle: -90 }];
+      }
+    },
+    {
+      id: 'ubounce',
+      name: '小兔子跳跳跳',
+      startIcon: '🐰',
+      endIcon: '🥕',
+      groups: ['curves', 'all'],
+      build(W, H) {
+        const startX = 24;
+        const endX = W - 24;
+        const botY = H - 15;
+        const topY = 12;
+        const hops = 6;
+        const hopW = (endX - startX) / hops;
+        let d = `M ${startX} ${botY}`;
+        for (let i = 0; i < hops; i++) {
+          const x0 = startX + i * hopW;
+          const xm = x0 + hopW / 2;
+          const x1 = x0 + hopW;
+          d += ` Q ${xm.toFixed(1)} ${topY - 12}, ${x1.toFixed(1)} ${botY}`;
+        }
+        return [{ d, startX, startY: botY, angle: -58 }];
+      }
+    },
+    {
+      id: 'loops',
+      name: '毛毛蟲轉圈圈',
+      startIcon: '🐛',
+      endIcon: '🦋',
+      groups: ['curves', 'all'],
+      build(W, H) {
+        const startX = 26;
+        const endX = W - 26;
+        const baseY = H - 16;
+        const topY = 12;
+        const count = 6;
+        const step = (endX - startX) / count;
+        let d = `M ${startX} ${baseY}`;
+        for (let i = 0; i < count; i++) {
+          const x0 = startX + i * step;
+          const x1 = x0 + step;
+          d += ` C ${(x0 + step * 0.85).toFixed(1)} ${baseY}, ${(x0 + step * 0.88).toFixed(1)} ${topY}, ${(x0 + step * 0.5).toFixed(1)} ${topY}`;
+          d += ` C ${(x0 + step * 0.12).toFixed(1)} ${topY}, ${(x0 + step * 0.2).toFixed(1)} ${baseY}, ${x1.toFixed(1)} ${baseY}`;
+        }
+        return [{ d, startX, startY: baseY, angle: -25 }];
+      }
+    },
+    {
+      id: 'shapes',
+      name: '基礎幾何圖形',
+      startIcon: '🎨',
+      endIcon: '✨',
+      groups: ['curves', 'zigzag', 'all'],
+      build(W, H) {
+        const r = Math.min(26, H * 0.35);
+        const cy = H / 2;
+        const centers = [0.12, 0.31, 0.5, 0.69, 0.88].map((t) => W * t);
+        // 1. 圓形 2. 三角形 3. 正方形 4. 菱形 5. 愛心
+        const c0 = centers[0];
+        const circle = {
+          d: `M ${c0} ${cy - r} A ${r} ${r} 0 1 0 ${c0 + 0.1} ${cy - r}`,
+          startX: c0,
+          startY: cy - r,
+          angle: 180
+        };
+        const c1 = centers[1];
+        const tri = {
+          d: `M ${c1} ${cy - r} L ${c1 - r} ${cy + r} L ${c1 + r} ${cy + r} Z`,
+          startX: c1,
+          startY: cy - r,
+          angle: 118
+        };
+        const c2 = centers[2];
+        const sq = {
+          d: `M ${c2 - r} ${cy - r} L ${c2 - r} ${cy + r} L ${c2 + r} ${cy + r} L ${c2 + r} ${cy - r} Z`,
+          startX: c2 - r,
+          startY: cy - r,
+          angle: 90
+        };
+        const c3 = centers[3];
+        const dia = {
+          d: `M ${c3} ${cy - r} L ${c3 - r} ${cy} L ${c3} ${cy + r} L ${c3 + r} ${cy} Z`,
+          startX: c3,
+          startY: cy - r,
+          angle: 135
+        };
+        const c4 = centers[4];
+        const heart = {
+          d: `M ${c4} ${cy - r * 0.45} C ${c4 - r * 0.55} ${cy - r * 1.15}, ${c4 - r * 1.25} ${cy - r * 0.15}, ${c4} ${cy + r * 0.95} C ${c4 + r * 1.25} ${cy - r * 0.15}, ${c4 + r * 0.55} ${cy - r * 1.15}, ${c4} ${cy - r * 0.45}`,
+          startX: c4,
+          startY: cy - r * 0.45,
+          angle: -145
+        };
+        return [circle, tri, sq, dia, heart];
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+     2. 數字 0-9 與英文字母 A-Z, a-z 圓潤單線教材筆順向量路徑
+     數字座標空間：viewBox 0 0 100 100 (上線 18, 中 50, 底線 82)
+     英文座標空間：viewBox 0 0 76 100 (對齊英文四線格：頂線 18, 中線 43, 基線 68, 底延線 88)
+     每個字元為筆畫陣列，每筆畫：{ d, sx, sy, ang }
+     ------------------------------------------------------------------------ */
+  const NUMBER_STROKES = {
+    '0': [{ d: 'M 50 18 C 26 18, 26 82, 50 82 C 74 82, 74 18, 50 18', sx: 50, sy: 18, ang: 180 }],
+    '1': [{ d: 'M 50 18 L 50 82', sx: 50, sy: 18, ang: 90 }],
+    '2': [{ d: 'M 29 33 C 31 15, 71 15, 71 35 C 71 52, 28 69, 27 82 L 74 82', sx: 29, sy: 33, ang: -55 }],
+    '3': [{ d: 'M 29 27 C 35 15, 69 16, 69 34 C 69 46, 54 49, 45 49 C 56 49, 72 54, 72 68 C 72 84, 34 85, 27 72', sx: 29, sy: 27, ang: -30 }],
+    '4': [
+      { d: 'M 60 18 L 24 62 L 77 62', sx: 60, sy: 18, ang: 129 },
+      { d: 'M 60 18 L 60 82', sx: 60, sy: 18, ang: 90 }
+    ],
+    '5': [
+      { d: 'M 33 18 L 30 47 C 42 40, 72 43, 72 64 C 72 83, 36 85, 27 73', sx: 33, sy: 18, ang: 95 },
+      { d: 'M 33 18 L 70 18', sx: 33, sy: 18, ang: 0 }
+    ],
+    '6': [{ d: 'M 62 18 C 40 32, 27 52, 28 66 C 29 84, 71 84, 71 65 C 71 48, 34 47, 29 63', sx: 62, sy: 18, ang: 132 }],
+    '7': [
+      { d: 'M 26 20 L 74 20 L 42 82', sx: 26, sy: 20, ang: 0 }
+    ],
+    '8': [{ d: 'M 50 18 C 28 18, 28 46, 50 49 C 73 52, 73 82, 50 82 C 27 82, 27 52, 50 49 C 72 46, 72 18, 50 18', sx: 50, sy: 18, ang: 180 }],
+    '9': [{ d: 'M 70 36 C 70 16, 29 16, 29 36 C 29 54, 67 54, 70 36 L 70 50 C 70 70, 56 82, 36 82', sx: 70, sy: 36, ang: -105 }]
+  };
+
+  // 英文字母四線三格精準座標 (viewBox 0 0 76 100: top=18, mid=43, base=68, bot=88)
+  const ENGLISH_STROKES = {
+    A: [
+      { d: 'M 38 18 L 16 68', sx: 38, sy: 18, ang: 114 },
+      { d: 'M 38 18 L 60 68', sx: 38, sy: 18, ang: 66 },
+      { d: 'M 24 51 L 52 51', sx: 24, sy: 51, ang: 0 }
+    ],
+    B: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 44 18 C 58 18, 58 42, 43 42 L 22 42 L 45 42 C 60 42, 60 68, 44 68 L 22 68', sx: 22, sy: 18, ang: 0 }
+    ],
+    C: [{ d: 'M 57 27 C 48 15, 20 17, 20 43 C 20 69, 48 71, 57 59', sx: 57, sy: 27, ang: -140 }],
+    D: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 38 18 C 62 18, 62 68, 38 68 L 22 68', sx: 22, sy: 18, ang: 0 }
+    ],
+    E: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 55 18', sx: 22, sy: 18, ang: 0 },
+      { d: 'M 22 43 L 49 43', sx: 22, sy: 43, ang: 0 },
+      { d: 'M 22 68 L 55 68', sx: 22, sy: 68, ang: 0 }
+    ],
+    F: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 55 18', sx: 22, sy: 18, ang: 0 },
+      { d: 'M 22 43 L 49 43', sx: 22, sy: 43, ang: 0 }
+    ],
+    G: [
+      { d: 'M 57 27 C 47 15, 19 17, 19 43 C 19 69, 49 71, 57 57 L 57 44 L 40 44', sx: 57, sy: 27, ang: -140 }
+    ],
+    H: [
+      { d: 'M 20 18 L 20 68', sx: 20, sy: 18, ang: 90 },
+      { d: 'M 56 18 L 56 68', sx: 56, sy: 18, ang: 90 },
+      { d: 'M 20 43 L 56 43', sx: 20, sy: 43, ang: 0 }
+    ],
+    I: [
+      { d: 'M 38 18 L 38 68', sx: 38, sy: 18, ang: 90 },
+      { d: 'M 25 18 L 51 18', sx: 25, sy: 18, ang: 0 },
+      { d: 'M 25 68 L 51 68', sx: 25, sy: 68, ang: 0 }
+    ],
+    J: [
+      { d: 'M 48 18 L 48 54 C 48 70, 22 70, 20 55', sx: 48, sy: 18, ang: 90 },
+      { d: 'M 33 18 L 60 18', sx: 33, sy: 18, ang: 0 }
+    ],
+    K: [
+      { d: 'M 21 18 L 21 68', sx: 21, sy: 18, ang: 90 },
+      { d: 'M 55 18 L 21 45 L 56 68', sx: 55, sy: 18, ang: 141 }
+    ],
+    L: [
+      { d: 'M 22 18 L 22 68 L 56 68', sx: 22, sy: 18, ang: 90 }
+    ],
+    M: [
+      { d: 'M 15 18 L 15 68', sx: 15, sy: 18, ang: 90 },
+      { d: 'M 15 18 L 38 56 L 61 18 L 61 68', sx: 15, sy: 18, ang: 58 }
+    ],
+    N: [
+      { d: 'M 19 18 L 19 68', sx: 19, sy: 18, ang: 90 },
+      { d: 'M 19 18 L 57 68', sx: 19, sy: 18, ang: 53 },
+      { d: 'M 57 18 L 57 68', sx: 57, sy: 18, ang: 90 }
+    ],
+    O: [{ d: 'M 38 18 C 16 18, 16 68, 38 68 C 60 68, 60 18, 38 18', sx: 38, sy: 18, ang: 180 }],
+    P: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 44 18 C 60 18, 60 44, 44 44 L 22 44', sx: 22, sy: 18, ang: 0 }
+    ],
+    Q: [
+      { d: 'M 38 18 C 16 18, 16 68, 38 68 C 60 68, 60 18, 38 18', sx: 38, sy: 18, ang: 180 },
+      { d: 'M 43 53 L 60 70', sx: 43, sy: 53, ang: 45 }
+    ],
+    R: [
+      { d: 'M 22 18 L 22 68', sx: 22, sy: 18, ang: 90 },
+      { d: 'M 22 18 L 44 18 C 59 18, 59 43, 43 43 L 22 43', sx: 22, sy: 18, ang: 0 },
+      { d: 'M 40 43 L 57 68', sx: 40, sy: 43, ang: 56 }
+    ],
+    S: [{ d: 'M 54 26 C 46 15, 21 16, 21 30 C 21 46, 56 40, 56 56 C 56 71, 27 71, 20 59', sx: 54, sy: 26, ang: -145 }],
+    T: [
+      { d: 'M 38 18 L 38 68', sx: 38, sy: 18, ang: 90 },
+      { d: 'M 16 18 L 60 18', sx: 16, sy: 18, ang: 0 }
+    ],
+    U: [{ d: 'M 20 18 L 20 50 C 20 71, 56 71, 56 50 L 56 18', sx: 20, sy: 18, ang: 90 }],
+    V: [
+      { d: 'M 17 18 L 38 68 L 59 18', sx: 17, sy: 18, ang: 67 }
+    ],
+    W: [
+      { d: 'M 11 18 L 24 68 L 38 32 L 52 68 L 65 18', sx: 11, sy: 18, ang: 75 }
+    ],
+    X: [
+      { d: 'M 19 18 L 57 68', sx: 19, sy: 18, ang: 53 },
+      { d: 'M 57 18 L 19 68', sx: 57, sy: 18, ang: 127 }
+    ],
+    Y: [
+      { d: 'M 18 18 L 38 44', sx: 18, sy: 18, ang: 52 },
+      { d: 'M 58 18 L 38 44 L 38 68', sx: 58, sy: 18, ang: 128 }
+    ],
+    Z: [{ d: 'M 19 18 L 57 18 L 19 68 L 57 68', sx: 19, sy: 18, ang: 0 }],
+
+    // 小寫 a-z (x-height: 43..68, ascender: 18..68, descender: 43..88)
+    a: [
+      { d: 'M 51 48 C 44 40, 22 41, 22 55 C 22 70, 44 70, 51 62', sx: 51, sy: 48, ang: -140 },
+      { d: 'M 51 43 L 51 68', sx: 51, sy: 43, ang: 90 }
+    ],
+    b: [
+      { d: 'M 23 18 L 23 68', sx: 23, sy: 18, ang: 90 },
+      { d: 'M 23 49 C 30 40, 54 41, 54 55 C 54 70, 30 70, 23 61', sx: 23, sy: 49, ang: -35 }
+    ],
+    c: [{ d: 'M 52 48 C 45 40, 23 41, 23 55 C 23 70, 45 70, 52 62', sx: 52, sy: 48, ang: -140 }],
+    d: [
+      { d: 'M 52 49 C 45 40, 22 41, 22 55 C 22 70, 45 70, 52 61', sx: 52, sy: 49, ang: -140 },
+      { d: 'M 52 18 L 52 68', sx: 52, sy: 18, ang: 90 }
+    ],
+    e: [{ d: 'M 22 54 L 53 54 C 53 40, 22 40, 22 55 C 22 70, 45 70, 52 63', sx: 22, sy: 54, ang: 0 }],
+    f: [
+      { d: 'M 50 23 C 44 16, 33 18, 33 30 L 33 68', sx: 50, sy: 23, ang: -150 },
+      { d: 'M 21 43 L 47 43', sx: 21, sy: 43, ang: 0 }
+    ],
+    g: [
+      { d: 'M 52 49 C 45 40, 22 41, 22 55 C 22 70, 45 70, 52 61', sx: 52, sy: 49, ang: -140 },
+      { d: 'M 52 43 L 52 75 C 52 90, 28 90, 24 81', sx: 52, sy: 43, ang: 90 }
+    ],
+    h: [
+      { d: 'M 23 18 L 23 68', sx: 23, sy: 18, ang: 90 },
+      { d: 'M 23 50 C 28 41, 52 41, 52 52 L 52 68', sx: 23, sy: 50, ang: -35 }
+    ],
+    i: [
+      { d: 'M 38 43 L 38 68', sx: 38, sy: 43, ang: 90 },
+      { d: 'M 38 30 A 2 2 0 1 0 38.1 30', sx: 38, sy: 30, ang: 90 }
+    ],
+    j: [
+      { d: 'M 42 43 L 42 76 C 42 89, 25 89, 22 81', sx: 42, sy: 43, ang: 90 },
+      { d: 'M 42 30 A 2 2 0 1 0 42.1 30', sx: 42, sy: 30, ang: 90 }
+    ],
+    k: [
+      { d: 'M 24 18 L 24 68', sx: 24, sy: 18, ang: 90 },
+      { d: 'M 50 43 L 24 56 L 52 68', sx: 50, sy: 43, ang: 153 }
+    ],
+    l: [{ d: 'M 38 18 L 38 68', sx: 38, sy: 18, ang: 90 }],
+    m: [
+      { d: 'M 14 43 L 14 68', sx: 14, sy: 43, ang: 90 },
+      { d: 'M 14 50 C 18 41, 38 41, 38 52 L 38 68', sx: 14, sy: 50, ang: -35 },
+      { d: 'M 38 50 C 42 41, 62 41, 62 52 L 62 68', sx: 38, sy: 50, ang: -35 }
+    ],
+    n: [
+      { d: 'M 23 43 L 23 68', sx: 23, sy: 43, ang: 90 },
+      { d: 'M 23 50 C 28 41, 53 41, 53 52 L 53 68', sx: 23, sy: 50, ang: -35 }
+    ],
+    o: [{ d: 'M 38 42 C 19 42, 19 68, 38 68 C 57 68, 57 42, 38 42', sx: 38, sy: 42, ang: 180 }],
+    p: [
+      { d: 'M 23 43 L 23 88', sx: 23, sy: 43, ang: 90 },
+      { d: 'M 23 49 C 30 40, 54 41, 54 55 C 54 70, 30 70, 23 61', sx: 23, sy: 49, ang: -35 }
+    ],
+    q: [
+      { d: 'M 52 49 C 45 40, 22 41, 22 55 C 22 70, 45 70, 52 61', sx: 52, sy: 49, ang: -140 },
+      { d: 'M 52 43 L 52 88', sx: 52, sy: 43, ang: 90 }
+    ],
+    r: [
+      { d: 'M 26 43 L 26 68', sx: 26, sy: 43, ang: 90 },
+      { d: 'M 26 51 C 31 42, 46 41, 52 45', sx: 26, sy: 51, ang: -40 }
+    ],
+    s: [{ d: 'M 50 47 C 43 40, 24 41, 24 49 C 24 58, 51 54, 51 62 C 51 70, 28 70, 23 63', sx: 50, sy: 47, ang: -145 }],
+    t: [
+      { d: 'M 38 24 L 38 68', sx: 38, sy: 24, ang: 90 },
+      { d: 'M 23 43 L 53 43', sx: 23, sy: 43, ang: 0 }
+    ],
+    u: [
+      { d: 'M 23 43 L 23 58 C 23 70, 48 70, 52 59', sx: 23, sy: 43, ang: 90 },
+      { d: 'M 52 43 L 52 68', sx: 52, sy: 43, ang: 90 }
+    ],
+    v: [{ d: 'M 21 43 L 38 68 L 55 43', sx: 21, sy: 43, ang: 56 }],
+    w: [{ d: 'M 13 43 L 25 68 L 38 48 L 51 68 L 63 43', sx: 13, sy: 43, ang: 65 }],
+    x: [
+      { d: 'M 22 43 L 54 68', sx: 22, sy: 43, ang: 38 },
+      { d: 'M 54 43 L 22 68', sx: 54, sy: 43, ang: 142 }
+    ],
+    y: [
+      { d: 'M 22 43 L 38 68', sx: 22, sy: 43, ang: 57 },
+      { d: 'M 54 43 L 28 88', sx: 54, sy: 43, ang: 120 }
+    ],
+    z: [{ d: 'M 22 43 L 54 43 L 22 68 L 54 68', sx: 22, sy: 43, ang: 0 }]
+  };
+
+  /* ------------------------------------------------------------------------
+     3. 37 個注音符號台灣教育部標準起筆紅點與筆順座標 (viewBox 0 0 100 100)
+     搭配標準楷體字形渲染，既保有教科書字形美感，又能標示精準起筆與筆畫順序！
+     ------------------------------------------------------------------------ */
+  const ZHUYIN_STROKE_GUIDES = {
+    'ㄅ': [{ x: 35, y: 20, ang: 118 }],
+    'ㄆ': [{ x: 24, y: 34, ang: 0 }, { x: 48, y: 18, ang: 105 }],
+    'ㄇ': [{ x: 24, y: 28, ang: 90 }, { x: 24, y: 28, ang: 0 }],
+    'ㄈ': [{ x: 26, y: 24, ang: 0 }, { x: 26, y: 24, ang: 90 }],
+    'ㄉ': [{ x: 24, y: 36, ang: 0 }, { x: 46, y: 18, ang: 108 }],
+    'ㄊ': [{ x: 25, y: 30, ang: 0 }, { x: 22, y: 50, ang: 0 }, { x: 46, y: 32, ang: 100 }],
+    'ㄋ': [{ x: 30, y: 24, ang: 0 }],
+    'ㄌ': [{ x: 24, y: 34, ang: 0 }, { x: 48, y: 18, ang: 108 }],
+    'ㄍ': [{ x: 42, y: 20, ang: 120 }, { x: 66, y: 20, ang: 120 }],
+    'ㄎ': [{ x: 24, y: 25, ang: 0 }, { x: 42, y: 26, ang: 105 }],
+    'ㄏ': [{ x: 26, y: 24, ang: 0 }, { x: 28, y: 24, ang: 102 }],
+    'ㄐ': [{ x: 32, y: 22, ang: 90 }, { x: 58, y: 16, ang: 90 }],
+    'ㄑ': [{ x: 56, y: 18, ang: 130 }],
+    'ㄒ': [{ x: 24, y: 24, ang: 0 }, { x: 50, y: 24, ang: 90 }],
+    'ㄓ': [{ x: 50, y: 16, ang: 90 }, { x: 24, y: 34, ang: 0 }, { x: 50, y: 35, ang: 102 }],
+    'ㄔ': [{ x: 58, y: 18, ang: 145 }, { x: 60, y: 40, ang: 145 }, { x: 48, y: 50, ang: 90 }],
+    'ㄕ': [{ x: 28, y: 22, ang: 0 }, { x: 28, y: 46, ang: 0 }, { x: 28, y: 22, ang: 98 }],
+    'ㄖ': [{ x: 27, y: 22, ang: 90 }, { x: 27, y: 22, ang: 0 }, { x: 28, y: 50, ang: 0 }, { x: 28, y: 78, ang: 0 }],
+    'ㄗ': [{ x: 26, y: 24, ang: 0 }, { x: 27, y: 24, ang: 95 }],
+    'ㄘ': [{ x: 22, y: 36, ang: 0 }, { x: 48, y: 20, ang: 100 }],
+    'ㄙ': [{ x: 48, y: 20, ang: 125 }, { x: 64, y: 52, ang: 65 }],
+    'ㄧ': [{ x: 20, y: 50, ang: 0 }],
+    'ㄨ': [{ x: 28, y: 22, ang: 52 }, { x: 72, y: 22, ang: 128 }],
+    'ㄩ': [{ x: 26, y: 24, ang: 90 }, { x: 74, y: 24, ang: 90 }],
+    'ㄚ': [{ x: 26, y: 24, ang: 42 }, { x: 74, y: 22, ang: 138 }, { x: 50, y: 46, ang: 90 }],
+    'ㄛ': [{ x: 24, y: 26, ang: 0 }, { x: 52, y: 26, ang: 112 }],
+    'ㄜ': [{ x: 24, y: 24, ang: 0 }, { x: 52, y: 26, ang: 115 }],
+    'ㄝ': [{ x: 26, y: 24, ang: 30 }, { x: 28, y: 46, ang: 95 }],
+    'ㄞ': [{ x: 26, y: 24, ang: 0 }, { x: 48, y: 26, ang: 122 }, { x: 62, y: 52, ang: 55 }],
+    'ㄟ': [{ x: 26, y: 28, ang: 35 }],
+    'ㄠ': [{ x: 44, y: 18, ang: 125 }, { x: 64, y: 28, ang: 125 }, { x: 68, y: 56, ang: 65 }],
+    'ㄡ': [{ x: 26, y: 24, ang: 0 }, { x: 28, y: 34, ang: 45 }],
+    'ㄢ': [{ x: 26, y: 24, ang: 0 }, { x: 44, y: 26, ang: 115 }],
+    'ㄣ': [{ x: 34, y: 20, ang: 115 }],
+    'ㄤ': [{ x: 24, y: 34, ang: 0 }, { x: 48, y: 18, ang: 105 }, { x: 52, y: 46, ang: 35 }],
+    'ㄥ': [{ x: 26, y: 24, ang: 0 }, { x: 36, y: 52, ang: 30 }],
+    'ㄦ': [{ x: 40, y: 20, ang: 102 }, { x: 58, y: 20, ang: 90 }]
+  };
+
+  /* ------------------------------------------------------------------------
+     4. 漢字筆順非同步快取倉庫 (整合 HanziWriter CDN + 內建基礎十數字離線備援)
+     HanziWriter 座標轉換：原始 0..1024，y 軸需做 y_svg = 900 - y 對應至 0..1024
+     ------------------------------------------------------------------------ */
+  const hanziCache = new Map();
+  const pendingLoads = new Map();
+  let onDataLoadedCallback = null;
+
+  function setOnHanziLoaded(cb) {
+    onDataLoadedCallback = cb;
+  }
+
+  function getHanziData(char) {
+    if (hanziCache.has(char)) {
+      return hanziCache.get(char);
+    }
+
+    // 非同步觸發載入
+    if (!pendingLoads.has(char) && window.HanziWriter && typeof window.HanziWriter.loadCharacterData === 'function') {
+      const p = window.HanziWriter.loadCharacterData(char)
+        .then((data) => {
+          pendingLoads.delete(char);
+          if (data && data.strokes && data.medians) {
+            hanziCache.set(char, data);
+            if (typeof onDataLoadedCallback === 'function') {
+              onDataLoadedCallback(char);
+            }
+          } else {
+            hanziCache.set(char, null);
+          }
+        })
+        .catch(() => {
+          pendingLoads.delete(char);
+          hanziCache.set(char, null);
+        });
+      pendingLoads.set(char, p);
+    }
+
+    return null;
+  }
+
+  /**
+   * 將 HanziWriter 單一 median 點列 [[x,y], ...] 轉成 0..100 SVG 座標空間的曲線路徑與起筆方向
+   */
+  function medianToSvg100(medianPoints) {
+    if (!medianPoints || medianPoints.length === 0) return null;
+    const mapPt = ([x, y]) => [
+      ((x / 1024) * 86 + 7).toFixed(1),
+      ((((900 - y) / 1024) * 86) + 7).toFixed(1)
+    ];
+
+    const pts = medianPoints.map(mapPt);
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      d += ` L ${pts[i][0]} ${pts[i][1]}`;
+    }
+
+    const sx = parseFloat(pts[0][0]);
+    const sy = parseFloat(pts[0][1]);
+    let ang = 0;
+    if (pts.length >= 2) {
+      const dx = parseFloat(pts[1][0]) - sx;
+      const dy = parseFloat(pts[1][1]) - sy;
+      ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+    }
+    return { d, sx, sy, ang };
+  }
+
+  return {
+    PREWRITING_PATTERNS,
+    NUMBER_STROKES,
+    ENGLISH_STROKES,
+    ZHUYIN_STROKE_GUIDES,
+    getHanziData,
+    setOnHanziLoaded,
+    medianToSvg100
+  };
+})();
+
+
+/* === js/generator.js === */
+/* ==========================================================================
+   generator.js - A4 向量字帖核心排版與多頁自動分頁渲染引擎
+   ========================================================================== */
+
+window.WorksheetGenerator = (() => {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  // A4 內部版心像素估算 (96dpi 下 184mm 寬 ≈ 694px，總內高 276mm ≈ 1043px)
+  const INNER_WIDTH_PX = 692;
+  const TOTAL_INNER_HEIGHT_PX = 1040;
+
+  const CELL_SIZE_MAP = {
+    xl: 102, // 約 2.7cm (2-4歲初學特大格)
+    lg: 84,  // 約 2.2cm (4-5歲推薦大格)
+    md: 68,  // 約 1.8cm (5-6歲幼小銜接)
+    sm: 54   // 約 1.4cm (精緻多行格)
+  };
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /**
+   * 產生格線背景 SVG 內容 (viewBox 0 0 W H)
+   */
+  function buildGridLinesMarkup(gridType, w = 100, h = 100) {
+    if (gridType === 'none') return '';
+
+    if (gridType === 'fourline') {
+      // 標準英文四線三格：頂線18, 中虛線43, 粉紅基線68, 底線88
+      return `
+        <line x1="0" y1="18" x2="${w}" y2="18" stroke="#93c5fd" stroke-width="1.1" />
+        <line x1="0" y1="43" x2="${w}" y2="43" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" />
+        <line x1="0" y1="68" x2="${w}" y2="68" stroke="#fda4af" stroke-width="1.5" />
+        <line x1="0" y1="88" x2="${w}" y2="88" stroke="#93c5fd" stroke-width="1.1" />
+      `;
+    }
+
+    if (gridType === 'box') return '';
+
+    const mx = w / 2;
+    const my = h / 2;
+    let lines = `
+      <line x1="${mx}" y1="0" x2="${mx}" y2="${h}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3.5 3" />
+      <line x1="0" y1="${my}" x2="${w}" y2="${my}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3.5 3" />
+    `;
+    if (gridType === 'mi') {
+      lines += `
+        <line x1="0" y1="0" x2="${w}" y2="${h}" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3.5 3.5" />
+        <line x1="${w}" y1="0" x2="0" y2="${h}" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3.5 3.5" />
+      `;
+    }
+    return lines;
+  }
+
+  /**
+   * 產生起筆紅點與方向小箭頭標記 SVG
+   */
+  function buildStartDotMarkup(sx, sy, angleDeg = 0, stepNumber = null, scale = 1) {
+    const r = (3.4 * scale).toFixed(1);
+    const arrowLen = (8.5 * scale).toFixed(1);
+    const tipSize = (3.2 * scale).toFixed(1);
+    let badge = '';
+    if (stepNumber !== null) {
+      badge = `<text x="${sx}" y="${(sy + 1.2 * scale).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="${(4.6 * scale).toFixed(1)}" font-family="Nunito, sans-serif" font-weight="800">${stepNumber}</text>`;
+    }
+    return `
+      <g class="start-guide">
+        <g transform="translate(${sx}, ${sy}) rotate(${angleDeg})">
+          <line x1="0" y1="0" x2="${arrowLen}" y2="0" stroke="#ef4444" stroke-width="${(1.5 * scale).toFixed(1)}" stroke-linecap="round" opacity="0.85" />
+          <polygon points="${arrowLen},0 ${(arrowLen - tipSize).toFixed(1)},-${(tipSize * 0.75).toFixed(1)} ${(arrowLen - tipSize).toFixed(1)},${(tipSize * 0.75).toFixed(1)}" fill="#ef4444" opacity="0.9" />
+        </g>
+        <circle cx="${sx}" cy="${sy}" r="${r}" fill="#ef4444" stroke="#ffffff" stroke-width="0.8" />
+        ${badge}
+      </g>
+    `;
+  }
+
+  /**
+   * 渲染單一國字 SVG (支援 HanziWriter 精準筆畫與中心虛線 + 離線楷體備援)
+   */
+  function buildChineseCellSvg(char, cellPx, config, stateOpts) {
+    const { isModel, isTraced } = stateOpts;
+    const { gridType, traceStyle, traceOpacity, showStartDot, showStrokeOrder } = config;
+    const grid = gridType === 'auto' ? 'mi' : gridType;
+    const gridMarkup = buildGridLinesMarkup(grid, 100, 100);
+
+    if (!char || (!isModel && !isTraced)) {
+      return `<svg class="main-cell-svg" width="${cellPx}" height="${cellPx}" viewBox="0 0 100 100" xmlns="${SVG_NS}">${gridMarkup}</svg>`;
+    }
+
+    const hanziData = window.StrokeLibrary.getHanziData(char);
+    let glyphMarkup = '';
+    let guideMarkup = '';
+
+    if (hanziData && hanziData.strokes && hanziData.strokes.length > 0) {
+      // HanziWriter 原始座標為 0..1024 (y 頂點 900)，精準對齊 medianToSvg100 的 (7 + 900 * 86/1024 = 82.59)
+      const transformAttr = 'translate(7, 82.59) scale(0.083984, -0.083984)';
+
+      if (isModel) {
+        const paths = hanziData.strokes.map((d, idx) => {
+          const fill = showStartDot && idx === 0 ? '#dc2626' : '#1e293b';
+          return `<path d="${d}" fill="${fill}" />`;
+        }).join('');
+        glyphMarkup = `<g transform="${transformAttr}">${paths}</g>`;
+      } else {
+        const op = traceOpacity;
+        if (traceStyle === 'solid') {
+          const paths = hanziData.strokes.map((d) => `<path d="${d}" fill="rgba(100, 116, 139, ${op})" />`).join('');
+          glyphMarkup = `<g transform="${transformAttr}">${paths}</g>`;
+        } else if (traceStyle === 'hollow') {
+          const strokeOp = Math.min(0.85, op + 0.2);
+          const paths = hanziData.strokes.map((d) => `<path d="${d}" fill="#ffffff" stroke="rgba(71, 85, 105, ${strokeOp})" stroke-width="18" stroke-linejoin="round" />`).join('');
+          glyphMarkup = `<g transform="${transformAttr}">${paths}</g>`;
+        } else {
+          // dashed: 超淺灰字形輪廓襯底 + 精準中心虛線運筆軌跡
+          const bgOp = (op * 0.34).toFixed(2);
+          const lineOp = Math.min(0.88, op + 0.25).toFixed(2);
+          const outlines = hanziData.strokes.map((d) => `<path d="${d}" fill="rgba(148, 163, 184, ${bgOp})" />`).join('');
+          const medians = (hanziData.medians || []).map((med) => {
+            const m = window.StrokeLibrary.medianToSvg100(med);
+            return m ? `<path d="${m.d}" fill="none" stroke="rgba(71, 85, 105, ${lineOp})" stroke-width="2.1" stroke-dasharray="3.6 3.4" stroke-linecap="round" stroke-linejoin="round" />` : '';
+          }).join('');
+          glyphMarkup = `<g transform="${transformAttr}">${outlines}</g>${medians}`;
+        }
+
+        // 起筆紅點與第一筆方向提示
+        if (showStartDot && hanziData.medians && hanziData.medians[0]) {
+          const m0 = window.StrokeLibrary.medianToSvg100(hanziData.medians[0]);
+          if (m0) {
+            guideMarkup = buildStartDotMarkup(m0.sx, m0.sy, m0.ang, showStrokeOrder ? 1 : null, 0.95);
+          }
+        }
+      }
+    } else {
+      // 離線或尚未載入完成時的標準楷體備援
+      const fontFamily = "'Klee One', 'DFKai-SB', '標楷體', serif";
+      if (isModel) {
+        glyphMarkup = `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="74" font-weight="600" fill="#1e293b">${escapeXml(char)}</text>`;
+      } else if (traceStyle === 'hollow') {
+        glyphMarkup = `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="74" font-weight="600" fill="#ffffff" stroke="rgba(71,85,105,${Math.min(0.85, traceOpacity + 0.2)})" stroke-width="1.6">${escapeXml(char)}</text>`;
+      } else if (traceStyle === 'dashed') {
+        glyphMarkup = `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="74" font-weight="600" fill="rgba(148,163,184,${(traceOpacity * 0.35).toFixed(2)})" stroke="rgba(71,85,105,${Math.min(0.85, traceOpacity + 0.2)})" stroke-width="1.3" stroke-dasharray="3 2.5">${escapeXml(char)}</text>`;
+      } else {
+        glyphMarkup = `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="74" font-weight="600" fill="rgba(100,116,139,${traceOpacity})">${escapeXml(char)}</text>`;
+      }
+    }
+
+    return `<svg class="main-cell-svg" width="${cellPx}" height="${cellPx}" viewBox="0 0 100 100" xmlns="${SVG_NS}">${gridMarkup}${glyphMarkup}${guideMarkup}</svg>`;
+  }
+
+  /**
+   * 產生國字分步筆順分解列 HTML (顯示第1畫、第2畫...，當前新增筆畫以紅橘色凸顯)
+   */
+  function buildChineseStrokeStepsHtml(char) {
+    const hanziData = window.StrokeLibrary.getHanziData(char);
+    if (!hanziData || !hanziData.strokes || hanziData.strokes.length === 0) {
+      return '';
+    }
+    const maxSteps = Math.min(hanziData.strokes.length, 22);
+    const transformAttr = 'translate(6, 83.4) scale(0.086, -0.086)';
+    let boxes = '';
+
+    for (let step = 0; step < maxSteps; step++) {
+      let paths = '';
+      for (let k = 0; k <= step; k++) {
+        const color = k === step ? '#ef4444' : '#94a3b8';
+        paths += `<path d="${hanziData.strokes[k]}" fill="${color}" />`;
+      }
+      boxes += `
+        <svg class="stroke-step-mini" viewBox="0 0 100 100" xmlns="${SVG_NS}">
+          <g transform="${transformAttr}">${paths}</g>
+        </svg>
+      `;
+    }
+
+    return `
+      <div class="stroke-steps-bar">
+        <span class="stroke-steps-label">筆順（共 ${hanziData.strokes.length} 畫）：</span>
+        ${boxes}
+      </div>
+    `;
+  }
+
+  /**
+   * 產生國字右側台灣直式注音輔助格 HTML
+   */
+  function buildZhuyinSideBoxHtml(zhuyinStr, sideWidthPx, cellPx, isTracedStyle) {
+    const { neutral, symbols, tone } = window.WorksheetData.parseZhuyinParts(zhuyinStr);
+    const fontSize = Math.max(10, Math.round(cellPx * 0.195));
+    const cls = isTracedStyle ? 'zhuyin-side-box traced-zhuyin' : 'zhuyin-side-box';
+
+    if (symbols.length === 0) {
+      return `<div class="${cls}" style="width:${sideWidthPx}px; font-size:${fontSize}px;"></div>`;
+    }
+
+    const neutralHtml = neutral ? `<span class="zhuyin-neutral-dot">˙</span>` : '';
+    const symsHtml = symbols.map((s) => `<span>${escapeXml(s)}</span>`).join('');
+    const toneHtml = tone ? `<span class="zhuyin-tone">${escapeXml(tone)}</span>` : '';
+
+    return `
+      <div class="${cls}" style="width:${sideWidthPx}px; font-size:${fontSize}px;">
+        ${neutralHtml}
+        <div class="zhuyin-phonetic-wrap">
+          <div class="zhuyin-symbols">${symsHtml}</div>
+          ${toneHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * 渲染單一注音符號格 SVG (標準楷體 + 教育部起筆紅點與筆順數字)
+   */
+  function buildZhuyinCellSvg(sym, cellPx, config, stateOpts) {
+    const { isModel, isTraced } = stateOpts;
+    const { gridType, traceStyle, traceOpacity, showStartDot, showStrokeOrder } = config;
+    const grid = gridType === 'auto' ? 'mi' : gridType;
+    const gridMarkup = buildGridLinesMarkup(grid, 100, 100);
+
+    if (!sym || (!isModel && !isTraced)) {
+      return `<svg class="main-cell-svg" width="${cellPx}" height="${cellPx}" viewBox="0 0 100 100" xmlns="${SVG_NS}">${gridMarkup}</svg>`;
+    }
+
+    const fontFamily = "'Klee One', 'DFKai-SB', '標楷體', serif";
+    let glyphMarkup = '';
+    if (isModel) {
+      glyphMarkup = `<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="68" font-weight="600" fill="#1e293b">${escapeXml(sym)}</text>`;
+    } else if (traceStyle === 'hollow') {
+      glyphMarkup = `<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="68" font-weight="600" fill="#ffffff" stroke="rgba(71,85,105,${Math.min(0.85, traceOpacity + 0.2)})" stroke-width="1.8">${escapeXml(sym)}</text>`;
+    } else if (traceStyle === 'dashed') {
+      glyphMarkup = `<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="68" font-weight="600" fill="rgba(148,163,184,${(traceOpacity * 0.35).toFixed(2)})" stroke="rgba(71,85,105,${Math.min(0.85, traceOpacity + 0.22)})" stroke-width="1.4" stroke-dasharray="3.2 2.6">${escapeXml(sym)}</text>`;
+    } else {
+      glyphMarkup = `<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="${fontFamily}" font-size="68" font-weight="600" fill="rgba(100,116,139,${traceOpacity})">${escapeXml(sym)}</text>`;
+    }
+
+    let guidesMarkup = '';
+    const guides = window.StrokeLibrary.ZHUYIN_STROKE_GUIDES[sym] || [];
+    if (!isModel && guides.length > 0) {
+      if (showStrokeOrder) {
+        guidesMarkup = guides.map((g, idx) => {
+          if (idx === 0 && showStartDot) {
+            return buildStartDotMarkup(g.x, g.y, g.ang, 1, 0.92);
+          }
+          return `
+            <g class="stroke-num-tag">
+              <circle cx="${g.x}" cy="${g.y}" r="3.2" fill="#3b82f6" opacity="0.88" />
+              <text x="${g.x}" y="${g.y + 0.4}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="4.4" font-family="Nunito, sans-serif" font-weight="800">${idx + 1}</text>
+            </g>
+          `;
+        }).join('');
+      } else if (showStartDot) {
+        guidesMarkup = buildStartDotMarkup(guides[0].x, guides[0].y, guides[0].ang, null, 0.92);
+      }
+    }
+
+    return `<svg class="main-cell-svg" width="${cellPx}" height="${cellPx}" viewBox="0 0 100 100" xmlns="${SVG_NS}">${gridMarkup}${glyphMarkup}${guidesMarkup}</svg>`;
+  }
+
+  /**
+   * 渲染單線向量筆畫群組 (共用邏輯：支援數字 0-9 與英文字母 A-Z, a-z)
+   */
+  function renderVectorStrokesGroup(strokes, config, isModel, offsetX = 0) {
+    if (!strokes || strokes.length === 0) return '';
+    const { traceStyle, traceOpacity, showStartDot, showStrokeOrder } = config;
+
+    let pathsHtml = '';
+    let guidesHtml = '';
+
+    strokes.forEach((st, idx) => {
+      if (isModel) {
+        const strokeColor = showStartDot && idx === 0 ? '#dc2626' : '#1e293b';
+        pathsHtml += `<path d="${st.d}" transform="translate(${offsetX}, 0)" fill="none" stroke="${strokeColor}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />`;
+      } else {
+        const op = traceOpacity;
+        if (traceStyle === 'solid') {
+          pathsHtml += `<path d="${st.d}" transform="translate(${offsetX}, 0)" fill="none" stroke="rgba(100, 116, 139, ${op})" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        } else if (traceStyle === 'hollow') {
+          const bOp = Math.min(0.85, op + 0.22);
+          pathsHtml += `
+            <path d="${st.d}" transform="translate(${offsetX}, 0)" fill="none" stroke="rgba(71, 85, 105, ${bOp})" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${st.d}" transform="translate(${offsetX}, 0)" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          `;
+        } else {
+          // 單線圓點虛線運筆 (最適合學齡前描寫！)
+          const lineOp = Math.min(0.88, op + 0.25);
+          pathsHtml += `<path d="${st.d}" transform="translate(${offsetX}, 0)" fill="none" stroke="rgba(71, 85, 105, ${lineOp})" stroke-width="4.2" stroke-dasharray="5 5.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+
+        // 起筆紅點與筆畫順序編號
+        const gx = st.sx + offsetX;
+        const gy = st.sy;
+        if (idx === 0 && showStartDot) {
+          guidesHtml += buildStartDotMarkup(gx, gy, st.ang, showStrokeOrder ? 1 : null, 0.92);
+        } else if (idx > 0 && showStrokeOrder) {
+          guidesHtml += `
+            <g class="stroke-num-tag">
+              <circle cx="${gx}" cy="${gy}" r="3.2" fill="#3b82f6" opacity="0.9" />
+              <text x="${gx}" y="${gy + 0.4}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="4.4" font-family="Nunito, sans-serif" font-weight="800">${idx + 1}</text>
+            </g>
+          `;
+        }
+      }
+    });
+
+    return `<g>${pathsHtml}${guidesHtml}</g>`;
+  }
+
+  /**
+   * 渲染數字單元格 SVG (支援單一數字 0-9 或雙位數如 10, 12, 20)
+   */
+  function buildNumberCellSvg(tokenStr, widthPx, heightPx, config, stateOpts) {
+    const { isModel, isTraced } = stateOpts;
+    const digits = Array.from(String(tokenStr)).filter((d) => /\d/.test(d));
+    const count = Math.max(1, digits.length);
+    const vbW = count * 82 + 18;
+    const grid = config.gridType === 'auto' ? 'tian' : config.gridType;
+    const gridMarkup = buildGridLinesMarkup(grid, vbW, 100);
+
+    if (digits.length === 0 || (!isModel && !isTraced)) {
+      return `<svg class="main-cell-svg" width="${widthPx}" height="${heightPx}" viewBox="0 0 ${vbW} 100" xmlns="${SVG_NS}">${gridMarkup}</svg>`;
+    }
+
+    let content = '';
+    digits.forEach((d, idx) => {
+      const strokes = window.StrokeLibrary.NUMBER_STROKES[d];
+      const offsetX = count === 1 ? 0 : idx * 72 + 4;
+      content += renderVectorStrokesGroup(strokes, config, isModel, offsetX);
+    });
+
+    return `<svg class="main-cell-svg" width="${widthPx}" height="${heightPx}" viewBox="0 0 ${vbW} 100" xmlns="${SVG_NS}">${gridMarkup}${content}</svg>`;
+  }
+
+  /**
+   * 渲染英文字母或單字格 SVG (對齊標準四線三格)
+   */
+  function buildEnglishTokenSvg(tokenStr, widthPx, heightPx, config, stateOpts) {
+    const { isModel, isTraced } = stateOpts;
+    const chars = Array.from(String(tokenStr)).filter((c) => /[A-Za-z]/.test(c));
+    const count = Math.max(1, chars.length);
+    const charStep = 66;
+    const vbW = count * charStep + 18;
+    const grid = config.gridType === 'auto' ? 'fourline' : config.gridType;
+    const gridMarkup = buildGridLinesMarkup(grid, vbW, 100);
+
+    if (chars.length === 0 || (!isModel && !isTraced)) {
+      return `<svg class="main-cell-svg" width="${widthPx}" height="${heightPx}" viewBox="0 0 ${vbW} 100" xmlns="${SVG_NS}">${gridMarkup}</svg>`;
+    }
+
+    let content = '';
+    chars.forEach((ch, idx) => {
+      const strokes = window.StrokeLibrary.ENGLISH_STROKES[ch];
+      const offsetX = idx * charStep + 5;
+      content += renderVectorStrokesGroup(strokes, config, isModel, offsetX);
+    });
+
+    return `<svg class="main-cell-svg" width="${widthPx}" height="${heightPx}" viewBox="0 0 ${vbW} 100" xmlns="${SVG_NS}">${gridMarkup}${content}</svg>`;
+  }
+
+  /**
+   * 渲染學齡前基礎運筆線條列 HTML
+   */
+  function buildPrewritingRowBlock(pattern, rowHeightPx, config) {
+    const svgW = 610;
+    const svgH = Math.max(52, rowHeightPx - 6);
+    const segments = pattern.build(svgW, svgH);
+    const lineOp = Math.min(0.88, config.traceOpacity + 0.25);
+
+    let pathsHtml = '';
+    segments.forEach((seg) => {
+      if (config.traceStyle === 'solid') {
+        pathsHtml += `<path d="${seg.d}" fill="none" stroke="rgba(100, 116, 139, ${config.traceOpacity})" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />`;
+      } else if (config.traceStyle === 'hollow') {
+        pathsHtml += `
+          <path d="${seg.d}" fill="none" stroke="rgba(71, 85, 105, ${lineOp})" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${seg.d}" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        `;
+      } else {
+        pathsHtml += `<path d="${seg.d}" fill="none" stroke="rgba(71, 85, 105, ${lineOp})" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+      if (config.showStartDot) {
+        pathsHtml += buildStartDotMarkup(seg.startX, seg.startY, seg.angle, null, 1.15);
+      }
+    });
+
+    const html = `
+      <div class="practice-row-block">
+        <div class="prewriting-row" style="height:${rowHeightPx}px;">
+          <span class="prewriting-icon" title="起點">${pattern.startIcon}</span>
+          <svg class="prewriting-svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="${SVG_NS}">
+            ${pathsHtml}
+          </svg>
+          <span class="prewriting-icon" title="終點">${pattern.endIcon}</span>
+        </div>
+      </div>
+    `;
+    return { html, height: rowHeightPx + 11 };
+  }
+
+  /**
+   * 產生單行國字/注音重複或序列練習列
+   */
+  function buildChineseOrZhuyinRowBlock(rowItems, kind, baseCellPx, config) {
+    // rowItems: [{ char, zhuyin, isSurname }, ...]
+    const showZhuyinSide = kind === 'chinese' && config.showZhuyin;
+    const rawSideW = showZhuyinSide ? Math.round(baseCellPx * 0.34) : 0;
+    const rawUnitW = baseCellPx + rawSideW;
+    const cols = Math.max(3, Math.floor(INNER_WIDTH_PX / rawUnitW));
+
+    // 等比微調使整列完美填滿 692px 版心寬度
+    const unitW = Math.floor(INNER_WIDTH_PX / cols);
+    const sideW = showZhuyinSide ? Math.round(unitW * 0.255) : 0;
+    const cellPx = unitW - sideW;
+
+    // 判斷是否為單字重複列，若是且為國字可顯示分步筆順分解列
+    const isUniformChar = rowItems.length === 1;
+    let strokeBarHtml = '';
+    let extraBarH = 0;
+
+    if (kind === 'chinese' && config.showStrokeOrder && isUniformChar && rowItems[0].char) {
+      strokeBarHtml = buildChineseStrokeStepsHtml(rowItems[0].char);
+      if (strokeBarHtml) extraBarH = 24;
+    }
+
+    const groupSize = rowItems.isGroupRepeat ? (rowItems.groupLen || 1) : 1;
+    const modelOffset = rowItems.isGroupRepeat && config.firstSolid ? groupSize : 0;
+    const traceQuota = config.traceCount >= 10
+      ? cols
+      : Math.min(cols, rowItems.isGroupRepeat ? modelOffset + config.traceCount * groupSize : config.traceCount);
+
+    let cellsHtml = '';
+    for (let c = 0; c < cols; c++) {
+      const item = isUniformChar ? rowItems[0] : (rowItems[c] || { char: '', zhuyin: '' });
+      const hasChar = Boolean(item && item.char);
+
+      // 若是連續序列（如連寫名字「王小美 王小美」），按整組或按格數計算範字與描紅
+      const isModel = hasChar && config.firstSolid && (isUniformChar ? c === 0 : c < rowItems.length && rowItems.isGroupRepeat && c < rowItems.groupLen);
+      const isTraced = hasChar && !isModel && c < traceQuota;
+
+      let svgHtml = '';
+      if (kind === 'chinese') {
+        svgHtml = buildChineseCellSvg(item.char, cellPx, config, { isModel, isTraced });
+      } else {
+        svgHtml = buildZhuyinCellSvg(item.char, cellPx, config, { isModel, isTraced });
+      }
+
+      const sideHtml = showZhuyinSide
+        ? buildZhuyinSideBoxHtml(isModel || isTraced ? item.zhuyin : '', sideW, cellPx, !isModel)
+        : '';
+
+      const clickAttr = hasChar && kind === 'chinese'
+        ? `data-hanzi="${escapeXml(item.char)}" data-zhuyin="${escapeXml(item.zhuyin || '')}" title="點擊查看「${escapeXml(item.char)}」筆順動畫與發音"`
+        : (hasChar ? `data-speak="${escapeXml(item.char)}" title="點擊聽發音"` : '');
+      const demoCls = hasChar ? 'practice-unit clickable-demo' : 'practice-unit';
+
+      cellsHtml += `
+        <div class="${demoCls}" ${clickAttr}>
+          ${svgHtml}
+          ${sideHtml}
+        </div>
+      `;
+    }
+
+    const html = `
+      <div class="practice-row-block">
+        ${strokeBarHtml}
+        <div class="cells-row">${cellsHtml}</div>
+      </div>
+    `;
+    return { html, height: cellPx + extraBarH + 11 };
+  }
+
+  /**
+   * 產生英文四線三格練習列
+   */
+  function buildEnglishRowBlock(tokens, baseCellPx, config) {
+    const isSingleRepeat = tokens.length === 1;
+    const sampleLen = Math.max(1, ...tokens.map((t) => t.length));
+    const rawUnitW = Math.round(baseCellPx * (0.72 * sampleLen + 0.25));
+    const cols = Math.max(2, Math.floor(INNER_WIDTH_PX / rawUnitW));
+    const unitW = Math.floor(INNER_WIDTH_PX / cols);
+    const traceQuota = config.traceCount >= 10 ? cols : Math.min(cols, config.traceCount);
+
+    let cellsHtml = '';
+    for (let c = 0; c < cols; c++) {
+      const token = isSingleRepeat ? tokens[0] : (tokens[c % tokens.length] || '');
+      const showToken = isSingleRepeat ? true : (c < tokens.length || config.rowFillMode === 'repeat');
+      const actualToken = showToken ? token : '';
+      const isModel = Boolean(actualToken) && config.firstSolid && c === 0;
+      const isTraced = Boolean(actualToken) && !isModel && c < traceQuota;
+
+      const svgHtml = buildEnglishTokenSvg(actualToken, unitW, baseCellPx, config, { isModel, isTraced });
+      const speakAttr = actualToken ? `data-speak="${escapeXml(actualToken)}" title="點擊聽英語發音"` : '';
+      cellsHtml += `<div class="practice-unit clickable-demo" ${speakAttr}>${svgHtml}</div>`;
+    }
+
+    return {
+      html: `<div class="practice-row-block"><div class="cells-row">${cellsHtml}</div></div>`,
+      height: baseCellPx + 11
+    };
+  }
+
+  /**
+   * 產生數字與數量點點練習列
+   */
+  function buildNumberRowBlock(tokens, baseCellPx, config) {
+    const isSingleRepeat = tokens.length === 1;
+    const maxDigits = Math.max(1, ...tokens.map((t) => String(t).length));
+    const rawUnitW = Math.round(baseCellPx * (0.78 * maxDigits + 0.22));
+    const cols = Math.max(3, Math.floor(INNER_WIDTH_PX / (maxDigits === 1 ? baseCellPx : rawUnitW)));
+    const unitW = Math.floor(INNER_WIDTH_PX / cols);
+    const traceQuota = config.traceCount >= 10 ? cols : Math.min(cols, config.traceCount);
+
+    let dotsBarHtml = '';
+    let extraH = 0;
+    if (isSingleRepeat && config.showCountDots) {
+      const numVal = parseInt(tokens[0], 10);
+      if (!Number.isNaN(numVal) && numVal >= 0 && numVal <= 10) {
+        let dots = '';
+        for (let i = 0; i < numVal; i++) {
+          dots += `<span class="count-dot" title="塗色數一數 ${i + 1}"></span>`;
+        }
+        if (numVal === 0) {
+          dots = `<span style="font-size:0.76rem;color:#64748b;">（0 代表沒有點點喔！）</span>`;
+        }
+        dotsBarHtml = `
+          <div class="number-dots-header">
+            <span>🔢 數字 <strong>${numVal}</strong>｜一邊數一邊把圓圈塗滿顏色吧：</span>
+            <div class="count-dots-wrap">${dots}</div>
+          </div>
+        `;
+        extraH = 24;
+      }
+    }
+
+    let cellsHtml = '';
+    for (let c = 0; c < cols; c++) {
+      const token = isSingleRepeat ? tokens[0] : (tokens[c] || '');
+      const isModel = Boolean(token) && config.firstSolid && c === 0;
+      const isTraced = Boolean(token) && !isModel && c < traceQuota;
+      const svgHtml = buildNumberCellSvg(token, unitW, baseCellPx, config, { isModel, isTraced });
+      const speakAttr = token !== '' ? `data-speak="${escapeXml(token)}" title="點擊聽數字發音"` : '';
+      cellsHtml += `<div class="practice-unit clickable-demo" ${speakAttr}>${svgHtml}</div>`;
+    }
+
+    return {
+      html: `<div class="practice-row-block">${dotsBarHtml}<div class="cells-row">${cellsHtml}</div></div>`,
+      height: baseCellPx + extraH + 11
+    };
+  }
+
+  /**
+   * 產生頁首 HTML（支援右上角「姓名欄直接變成描紅格子」！）
+   */
+  function buildSheetHeaderHtml(config, pageIdx, totalPages) {
+    const pageSuffix = totalPages > 1 ? ` (${pageIdx + 1}/${totalPages})` : '';
+    const titleText = escapeXml((config.sheetTitle || '快樂運筆練習單') + pageSuffix);
+
+    // 姓名欄處理
+    let nameFieldInner = '';
+    const cleanHeaderName = (config.headerName || '').trim();
+    if (!cleanHeaderName) {
+      nameFieldInner = `<span class="meta-line"></span>`;
+    } else if (config.traceHeaderName) {
+      const chars = Array.from(cleanHeaderName).filter((c) => c.trim() !== '');
+      const miniBoxes = chars.map((ch) => {
+        if (window.WorksheetData.isChineseChar(ch)) {
+          const miniSvg = buildChineseCellSvg(ch, 32, {
+            gridType: 'tian',
+            traceStyle: config.traceStyle,
+            traceOpacity: config.traceOpacity,
+            showStartDot: config.showStartDot,
+            showStrokeOrder: false
+          }, { isModel: false, isTraced: true });
+          return `<span class="header-name-cell">${miniSvg}</span>`;
+        }
+        return `<span class="header-name-cell" style="display:inline-grid;place-items:center;color:rgba(100,116,139,${config.traceOpacity + 0.15});font-family:var(--font-en);font-weight:700;">${escapeXml(ch)}</span>`;
+      }).join('');
+      nameFieldInner = `<span class="header-name-boxes">${miniBoxes}</span>`;
+    } else {
+      nameFieldInner = `<span class="meta-line" style="font-family:var(--font-kaiti);font-size:1.15rem;">${escapeXml(cleanHeaderName)}</span>`;
+    }
+
+    // 日期欄處理
+    let dateFieldHtml = '';
+    if (config.showDate) {
+      const now = new Date();
+      const datePlaceholder = `${now.getFullYear()} / ___ / ___`;
+      dateFieldHtml = `
+        <div class="meta-field">
+          <span>日期：</span>
+          <span class="meta-line meta-date-line">${datePlaceholder}</span>
+        </div>
+      `;
+    }
+
+    return `
+      <header class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-title-icon">🌈</span>
+          <h2 class="sheet-title">${titleText}</h2>
+        </div>
+        <div class="sheet-meta">
+          ${dateFieldHtml}
+          <div class="meta-field">
+            <span>姓名：</span>
+            ${nameFieldInner}
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  /**
+   * 產生頁尾互動塗色與好棒蓋章獎勵區 HTML
+   */
+  function buildSheetFooterHtml(config) {
+    if (config.rewardType === 'none') return '';
+
+    let leftContent = '';
+    if (config.rewardType === 'stars') {
+      let stars = '';
+      for (let i = 0; i < 5; i++) {
+        stars += `
+          <svg class="reward-star-svg" viewBox="0 0 24 24" xmlns="${SVG_NS}" title="完成後塗滿星星或點一下點亮！">
+            <path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z" fill="#ffffff" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+      leftContent = `
+        <div class="reward-box">
+          <span>🌟 完成後幫星星塗上顏色（或點一下點亮）：</span>
+          <div class="reward-items">${stars}</div>
+        </div>
+      `;
+    } else if (config.rewardType === 'animals') {
+      leftContent = `
+        <div class="reward-box">
+          <span>🦁 小動物為你加油！完成一項圈起來：</span>
+          <div class="reward-items" style="font-size:1.35rem; letter-spacing:4px;">🐣 🐰 🐻 🐘 🦄</div>
+        </div>
+      `;
+    } else if (config.rewardType === 'mood') {
+      leftContent = `
+        <div class="reward-box">
+          <span>😊 今天練習的心情（圈起來）：</span>
+          <div class="reward-items" style="font-size:0.9rem; gap:12px;">
+            <span>😄 超開心</span>
+            <span>🙂 很認真</span>
+            <span>💪 繼續加油</span>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <footer class="sheet-footer">
+        ${leftContent}
+        <div class="stamp-box">
+          <span>好棒蓋章區：</span>
+          <div class="stamp-circle" title="點擊蓋好棒章">蓋章</div>
+        </div>
+      </footer>
+    `;
+  }
+
+  /**
+   * 根據目前設定產生所有練習列區塊陣列 [{ html, height }, ...]
+   */
+  function generateAllRowBlocks(config) {
+    const baseCellPx = CELL_SIZE_MAP[config.cellSize] || 84;
+    const headerH = 62;
+    const footerH = config.rewardType === 'none' ? 0 : 62;
+    const availBodyH = TOTAL_INNER_HEIGHT_PX - headerH - footerH;
+
+    const blocks = [];
+
+    // 模式 1：基礎運筆線條
+    if (config.mode === 'prewriting') {
+      const selectedPatterns = window.StrokeLibrary.PREWRITING_PATTERNS.filter((p) =>
+        config.selectedPrewritingIds.includes(p.id)
+      );
+      const list = selectedPatterns.length > 0 ? selectedPatterns : [window.StrokeLibrary.PREWRITING_PATTERNS[0]];
+
+      // 自動填滿整張 A4 練習頁，讓小朋友練得過癮
+      const estRowH = baseCellPx + 11;
+      const targetRows = Math.max(list.length, Math.floor(availBodyH / estRowH));
+      for (let i = 0; i < targetRows; i++) {
+        const pat = list[i % list.length];
+        blocks.push(buildPrewritingRowBlock(pat, baseCellPx, config));
+      }
+      return { blocks, availBodyH };
+    }
+
+    // 模式 2：專屬「練習寫自己的名字」
+    if (config.mode === 'name') {
+      const rawName = (config.childName || '王小美').trim();
+      const cnChars = Array.from(rawName).filter((ch) => window.WorksheetData.isChineseChar(ch));
+      const enFromMain = rawName.replace(/[\u4e00-\u9fff\u3400-\u4dbf\s]/g, '');
+      const enName = (config.englishNickname || enFromMain || '').trim();
+
+      const cnItems = cnChars.map((ch, idx) => ({
+        char: ch,
+        isSurname: idx === 0,
+        zhuyin: window.WorksheetData.getCharZhuyin(ch, {
+          isSurname: idx === 0,
+          overrides: config.zhuyinOverrides
+        })
+      }));
+
+      // 輔助函式：產生「整組完整名字連寫列」（如：王小美 王小美）
+      const buildFullNameComboBlock = () => {
+        const showZhuyinSide = config.showZhuyin;
+        const rawSideW = showZhuyinSide ? Math.round(baseCellPx * 0.34) : 0;
+        const cols = Math.max(cnItems.length, Math.floor(INNER_WIDTH_PX / (baseCellPx + rawSideW)));
+        const seq = [];
+        const groupsFit = Math.max(1, Math.floor(cols / cnItems.length));
+        for (let g = 0; g < groupsFit; g++) {
+          cnItems.forEach((it) => seq.push(it));
+        }
+        seq.isGroupRepeat = true;
+        seq.groupLen = cnItems.length;
+        return buildChineseOrZhuyinRowBlock(seq, 'chinese', baseCellPx, config);
+      };
+
+      if (cnItems.length > 0) {
+        if (config.nameLayout === 'char_then_full') {
+          // 先逐字各練 1～2 行（附分步筆順），最後 2 行完整連寫名字
+          const repeatPerChar = cnItems.length <= 2 ? 2 : 1;
+          cnItems.forEach((it) => {
+            for (let r = 0; r < repeatPerChar; r++) {
+              blocks.push(buildChineseOrZhuyinRowBlock([it], 'chinese', baseCellPx, config));
+            }
+          });
+          // 補滿剩餘空間為「完整名字連寫列」（若有英文小名則預留 2 行給英文四線格）
+          const reserveForEn = enName ? (baseCellPx + 11) * 2 : 0;
+          let usedH = blocks.reduce((acc, b) => acc + b.height, 0);
+          let comboAdded = 0;
+          while (comboAdded < 2 || usedH + (baseCellPx + 11) <= availBodyH - reserveForEn) {
+            const blk = buildFullNameComboBlock();
+            if (comboAdded >= 1 && usedH + blk.height > availBodyH - reserveForEn) break;
+            blocks.push(blk);
+            usedH += blk.height;
+            comboAdded++;
+            if (comboAdded > 10) break;
+          }
+        } else if (config.nameLayout === 'full_repeat') {
+          const reserveForEn = enName ? (baseCellPx + 11) * 2 : 0;
+          let usedH = 0;
+          while (usedH + (baseCellPx + 11) <= availBodyH - reserveForEn) {
+            const blk = buildFullNameComboBlock();
+            blocks.push(blk);
+            usedH += blk.height;
+            if (blocks.length > 14) break;
+          }
+        } else {
+          // char_only: 每個字放大練習 2 行
+          cnItems.forEach((it) => {
+            blocks.push(buildChineseOrZhuyinRowBlock([it], 'chinese', baseCellPx, config));
+            blocks.push(buildChineseOrZhuyinRowBlock([it], 'chinese', baseCellPx, config));
+          });
+        }
+      }
+
+      // 若有填寫英文小名 (如 Amy / Leo)，自動在下方加上英文四線格！
+      if (enName) {
+        blocks.push(buildEnglishRowBlock([enName], baseCellPx, config));
+        blocks.push(buildEnglishRowBlock([enName], baseCellPx, config));
+      }
+
+      return { blocks, availBodyH };
+    }
+
+    // 模式 3：注音符號練習
+    if (config.mode === 'zhuyin') {
+      const syms = Array.from(config.zhuyinText || 'ㄅㄆㄇㄈ').filter((ch) =>
+        window.WorksheetData.isZhuyinChar(ch)
+      );
+      const items = (syms.length > 0 ? syms : ['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ']).map((ch) => ({ char: ch, zhuyin: '' }));
+
+      if (config.rowFillMode === 'repeat') {
+        items.forEach((it) => {
+          blocks.push(buildChineseOrZhuyinRowBlock([it], 'zhuyin', baseCellPx, config));
+        });
+      } else {
+        const cols = Math.max(3, Math.floor(INNER_WIDTH_PX / baseCellPx));
+        for (let i = 0; i < items.length; i += cols) {
+          blocks.push(buildChineseOrZhuyinRowBlock(items.slice(i, i + cols), 'zhuyin', baseCellPx, config));
+        }
+      }
+      return { blocks, availBodyH };
+    }
+
+    // 模式 4：國字練習
+    if (config.mode === 'chinese') {
+      const chars = Array.from(config.chineseText || '一二三').filter((ch) => ch.trim() !== '');
+      const items = (chars.length > 0 ? chars : ['一', '二', '三']).map((ch) => ({
+        char: ch,
+        zhuyin: window.WorksheetData.getCharZhuyin(ch, { overrides: config.zhuyinOverrides })
+      }));
+
+      if (config.rowFillMode === 'repeat') {
+        items.forEach((it) => {
+          blocks.push(buildChineseOrZhuyinRowBlock([it], 'chinese', baseCellPx, config));
+        });
+      } else {
+        const rawSideW = config.showZhuyin ? Math.round(baseCellPx * 0.34) : 0;
+        const cols = Math.max(3, Math.floor(INNER_WIDTH_PX / (baseCellPx + rawSideW)));
+        for (let i = 0; i < items.length; i += cols) {
+          blocks.push(buildChineseOrZhuyinRowBlock(items.slice(i, i + cols), 'chinese', baseCellPx, config));
+        }
+      }
+      return { blocks, availBodyH };
+    }
+
+    // 模式 5：英文字母與單字四線格
+    if (config.mode === 'english') {
+      const raw = (config.englishText || 'ABCDEFGH').trim();
+      let tokens = [];
+      if (raw.includes(' ')) {
+        tokens = raw.split(/\s+/).map((t) => t.replace(/[^A-Za-z]/g, '')).filter(Boolean);
+      } else {
+        tokens = Array.from(raw).filter((c) => /[A-Za-z]/.test(c));
+      }
+      if (tokens.length === 0) tokens = ['A', 'B', 'C'];
+
+      if (config.rowFillMode === 'repeat') {
+        tokens.forEach((tk) => {
+          blocks.push(buildEnglishRowBlock([tk], baseCellPx, config));
+        });
+      } else {
+        const sampleLen = Math.max(1, ...tokens.map((t) => t.length));
+        const rawUnitW = Math.round(baseCellPx * (0.72 * sampleLen + 0.25));
+        const cols = Math.max(2, Math.floor(INNER_WIDTH_PX / rawUnitW));
+        for (let i = 0; i < tokens.length; i += cols) {
+          blocks.push(buildEnglishRowBlock(tokens.slice(i, i + cols), baseCellPx, config));
+        }
+      }
+      return { blocks, availBodyH };
+    }
+
+    // 模式 6：數字與數量點點練習
+    if (config.mode === 'number') {
+      const raw = (config.numberText || '1 2 3 4 5').trim();
+      let tokens = [];
+      if (raw.includes(' ')) {
+        tokens = raw.split(/\s+/).map((t) => t.replace(/[^\d]/g, '')).filter(Boolean);
+      } else {
+        tokens = Array.from(raw).filter((c) => /\d/.test(c));
+      }
+      if (tokens.length === 0) tokens = ['1', '2', '3', '4', '5'];
+
+      if (config.rowFillMode === 'repeat') {
+        tokens.forEach((tk) => {
+          blocks.push(buildNumberRowBlock([tk], baseCellPx, config));
+        });
+      } else {
+        const maxDigits = Math.max(1, ...tokens.map((t) => t.length));
+        const rawUnitW = Math.round(baseCellPx * (maxDigits === 1 ? 1 : 0.78 * maxDigits + 0.22));
+        const cols = Math.max(3, Math.floor(INNER_WIDTH_PX / rawUnitW));
+        for (let i = 0; i < tokens.length; i += cols) {
+          blocks.push(buildNumberRowBlock(tokens.slice(i, i + cols), baseCellPx, config));
+        }
+      }
+      return { blocks, availBodyH };
+    }
+
+    return { blocks, availBodyH };
+  }
+
+  /**
+   * 將所有練習列自動分頁並渲染至容器
+   */
+  function renderSheets(containerEl, config) {
+    const { blocks, availBodyH } = generateAllRowBlocks(config);
+
+    // 依每頁可用高度自動分頁
+    const pages = [];
+    let currentPage = [];
+    let currentH = 0;
+
+    blocks.forEach((blk) => {
+      if (currentPage.length > 0 && currentH + blk.height > availBodyH) {
+        pages.push(currentPage);
+        currentPage = [blk];
+        currentH = blk.height;
+      } else {
+        currentPage.push(blk);
+        currentH += blk.height;
+      }
+    });
+    if (currentPage.length > 0 || pages.length === 0) {
+      pages.push(currentPage);
+    }
+
+    const footerHtml = buildSheetFooterHtml(config);
+    const sheetsHtml = pages.map((pageBlocks, idx) => {
+      const headerHtml = buildSheetHeaderHtml(config, idx, pages.length);
+      const bodyHtml = pageBlocks.map((b) => b.html).join('');
+      return `
+        <article class="a4-sheet" data-page="${idx + 1}">
+          <canvas class="drawing-canvas"></canvas>
+          ${headerHtml}
+          <div class="sheet-body">${bodyHtml}</div>
+          ${footerHtml}
+        </article>
+      `;
+    }).join('');
+
+    containerEl.innerHTML = sheetsHtml;
+    return pages.length;
+  }
+
+  return {
+    renderSheets
+  };
+})();
+
+
+/* === js/canvas.js === */
+/* ==========================================================================
+   canvas.js - 平板與觸控螢幕描寫畫布管理（支援彩虹筆、壓感平滑曲線、復原與匯出圖片）
+   ========================================================================== */
+
+window.DrawingManager = (() => {
+  let brushColor = '#ef4444';
+  let brushSize = 8;
+  let isEraser = false;
+  let rainbowHue = 0;
+
+  // 記錄每張 A4 畫布的歷史筆跡供復原使用
+  const canvasStates = new WeakMap();
+  let activeCanvases = [];
+
+  function initCanvases(containerEl) {
+    activeCanvases = Array.from(containerEl.querySelectorAll('.drawing-canvas'));
+    activeCanvases.forEach((canvas) => {
+      setupSingleCanvas(canvas);
+    });
+  }
+
+  function setupSingleCanvas(canvas) {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const rect = parent.getBoundingClientRect();
+    const w = Math.round(rect.width || 794);
+    const h = Math.round(rect.height || 1123);
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const state = {
+      ctx,
+      dpr,
+      width: w,
+      height: h,
+      drawing: false,
+      points: [],
+      history: [] // 儲存 ImageData 快照
+    };
+    canvasStates.set(canvas, state);
+
+    const getLocalPos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const scaleX = state.width / r.width;
+      const scaleY = state.height / r.height;
+      return {
+        x: (e.clientX - r.left) * scaleX,
+        y: (e.clientY - r.top) * scaleY
+      };
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!document.body.classList.contains('touch-mode-active')) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+
+      // 儲存當前畫面至復原堆疊（最多保留 20 步）
+      try {
+        const snap = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        state.history.push(snap);
+        if (state.history.length > 20) state.history.shift();
+      } catch (_) {}
+
+      state.drawing = true;
+      const pt = getLocalPos(e);
+      state.points = [pt];
+
+      // 點一下也能畫出圓點
+      ctx.save();
+      if (isEraser) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,1)';
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = getCurrentStrokeStyle();
+      }
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, (isEraser ? brushSize * 1.8 : brushSize) / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.drawing) return;
+      e.preventDefault();
+      const pt = getLocalPos(e);
+      const prev = state.points[state.points.length - 1];
+      state.points.push(pt);
+
+      ctx.save();
+      if (isEraser) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = brushSize * 2.2;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = getCurrentStrokeStyle();
+        ctx.lineWidth = brushSize;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    const stopDrawing = (e) => {
+      if (!state.drawing) return;
+      state.drawing = false;
+      state.points = [];
+      try {
+        canvas.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+    };
+
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+  }
+
+  function getCurrentStrokeStyle() {
+    if (brushColor === 'rainbow') {
+      rainbowHue = (rainbowHue + 6) % 360;
+      return `hsl(${rainbowHue}, 88%, 52%)`;
+    }
+    return brushColor;
+  }
+
+  function setColor(color) {
+    brushColor = color;
+    isEraser = false;
+  }
+
+  function setSize(size) {
+    brushSize = Number(size) || 8;
+  }
+
+  function setEraser(active) {
+    isEraser = Boolean(active);
+  }
+
+  function undoLast() {
+    // 從最後有紀錄的畫布復原一筆
+    for (let i = activeCanvases.length - 1; i >= 0; i--) {
+      const c = activeCanvases[i];
+      const st = canvasStates.get(c);
+      if (st && st.history.length > 0) {
+        const snap = st.history.pop();
+        st.ctx.putImageData(snap, 0, 0);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function clearAll() {
+    activeCanvases.forEach((c) => {
+      const st = canvasStates.get(c);
+      if (st) {
+        try {
+          st.history.push(st.ctx.getImageData(0, 0, c.width, c.height));
+          if (st.history.length > 20) st.history.shift();
+        } catch (_) {}
+        st.ctx.clearRect(0, 0, st.width, st.height);
+      }
+    });
+  }
+
+  /**
+   * 將第一張練習頁（含 SVG 字帖與手寫畫布筆跡）合成匯出為高解析 PNG 圖片
+   */
+  async function exportFirstSheetAsPng(sheetEl, filename = '幼幼快樂練習字帖.png') {
+    if (!sheetEl) return;
+    const rect = sheetEl.getBoundingClientRect();
+    const w = Math.round(rect.width || 794);
+    const h = Math.round(rect.height || 1123);
+    const scale = 2;
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = w * scale;
+    outCanvas.height = h * scale;
+    const ctx = outCanvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+    try {
+      // 複製節點並移除 canvas 以序列化純 HTML+SVG 為獨立無跨域污染的 foreignObject
+      const clone = sheetEl.cloneNode(true);
+      const cloneCanvas = clone.querySelector('.drawing-canvas');
+      if (cloneCanvas) cloneCanvas.remove();
+
+      // 內嵌必要樣式確保脫離外部 stylesheet 也能正確對齊
+      const styleRules = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
+        .map((el) => {
+          if (el.tagName === 'STYLE') return el.textContent;
+          try {
+            if (el.sheet && el.sheet.cssRules) {
+              return Array.from(el.sheet.cssRules)
+                .filter((r) => !r.cssText.includes('@import') && !r.cssText.includes('fonts.gstatic'))
+                .map((r) => r.cssText)
+                .join('\n');
+            }
+          } catch (_) {}
+          return '';
+        })
+        .join('\n');
+
+      clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+      clone.style.boxShadow = 'none';
+      clone.style.margin = '0';
+
+      const svgData = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <style>${styleRules}</style>
+          <foreignObject width="100%" height="100%">
+            ${new XMLSerializer().serializeToString(clone)}
+          </foreignObject>
+        </svg>
+      `;
+
+      const img = new Image();
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      await new Promise((resolve, reject) => {
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, outCanvas.width, outCanvas.height);
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        img.onerror = (err) => {
+          URL.revokeObjectURL(url);
+          reject(err);
+        };
+        img.src = url;
+      });
+
+      // 疊上手寫筆跡畫布
+      const drawCanvas = sheetEl.querySelector('.drawing-canvas');
+      if (drawCanvas) {
+        ctx.drawImage(drawCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      }
+
+      const dataUrl = outCanvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      a.click();
+    } catch (_) {
+      // 若瀏覽器安全性限制阻擋 foreignObject 匯出，引導使用者使用內建列印另存 PDF
+      alert('您的瀏覽器安全設定限制直接轉存圖片，已為您開啟「列印 / 另存為 PDF」視窗（畫質更清晰喔）！');
+      window.print();
+    }
+  }
+
+  return {
+    initCanvases,
+    setColor,
+    setSize,
+    setEraser,
+    undoLast,
+    clearAll,
+    exportFirstSheetAsPng
+  };
+})();
+
+
+/* === js/app.js === */
+/* ==========================================================================
+   app.js - 應用程式狀態管理、事件綁定、語音朗讀、動態筆順教室與獎勵特效
+   ========================================================================== */
+
+(() => {
+  const state = {
+    mode: 'prewriting', // prewriting | name | zhuyin | chinese | english | number
+    selectedPrewritingIds: window.StrokeLibrary.PREWRITING_PATTERNS.map((p) => p.id),
+    childName: '王小美',
+    nameLayout: 'char_then_full',
+    englishNickname: '',
+    zhuyinText: 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ',
+    chineseText: '一二三四五六七八九十',
+    englishText: 'ABCDEFGH',
+    numberText: '1 2 3 4 5',
+    showCountDots: true,
+
+    cellSize: 'lg',
+    gridType: 'auto',
+    rowFillMode: 'repeat',
+    traceStyle: 'dashed',
+    traceCount: 10,
+    traceOpacity: 0.35,
+    showStartDot: true,
+    showStrokeOrder: true,
+    showZhuyin: true,
+    firstSolid: true,
+
+    sheetTitle: '快樂運筆練習單',
+    headerName: '王小美',
+    traceHeaderName: true,
+    showDate: true,
+    rewardType: 'stars',
+
+    zhuyinOverrides: {},
+    touchMode: false
+  };
+
+  // DOM 參照
+  const sheetsContainer = document.getElementById('sheetsContainer');
+  const pageCountHint = document.getElementById('pageCountHint');
+  const touchToolbar = document.getElementById('touchToolbar');
+  const btnToggleTouchMode = document.getElementById('btnToggleTouchMode');
+  const touchModeLabel = document.getElementById('touchModeLabel');
+
+  let activeWriterInstance = null;
+  let currentModalChar = '';
+  let renderTimer = null;
+
+  /* ---------- 初始化子元件 ---------- */
+  function initPrewritingChecklist() {
+    const box = document.getElementById('prewritingCheckboxes');
+    if (!box) return;
+    box.innerHTML = window.StrokeLibrary.PREWRITING_PATTERNS.map((p) => {
+      const checked = state.selectedPrewritingIds.includes(p.id) ? 'checked' : '';
+      return `
+        <label class="pattern-item">
+          <input type="checkbox" value="${p.id}" ${checked} />
+          <span>${p.startIcon} ${p.name}</span>
+        </label>
+      `;
+    }).join('');
+
+    box.addEventListener('change', () => {
+      const checkedIds = Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+      state.selectedPrewritingIds = checkedIds;
+      scheduleRender();
+    });
+  }
+
+  function initZhuyinQuickPicker() {
+    const picker = document.getElementById('zhuyinQuickPicker');
+    const zhuyinInput = document.getElementById('zhuyinInput');
+    if (!picker || !zhuyinInput) return;
+
+    picker.innerHTML = Array.from(window.WorksheetData.ALL_ZHUYIN)
+      .map((sym) => `<button type="button" class="char-key" data-sym="${sym}" title="加入 ${sym}">${sym}</button>`)
+      .join('');
+
+    picker.addEventListener('click', (e) => {
+      const btn = e.target.closest('.char-key');
+      if (!btn) return;
+      const sym = btn.dataset.sym;
+      zhuyinInput.value += sym;
+      state.zhuyinText = zhuyinInput.value;
+      speakText(window.WorksheetData.ZHUYIN_SPEECH[sym] || sym, 'zh-TW');
+      scheduleRender();
+    });
+  }
+
+  /**
+   * 動態更新國字/姓名的「破音字注音微調欄位」
+   */
+  function refreshZhuyinOverrideEditor(targetBoxId, rawText, treatFirstAsSurname) {
+    const box = document.getElementById(targetBoxId);
+    if (!box) return;
+
+    const chars = Array.from(rawText || '').filter((ch) => window.WorksheetData.isChineseChar(ch));
+    const uniqueChars = [];
+    chars.forEach((ch, idx) => {
+      if (!uniqueChars.some((u) => u.char === ch)) {
+        uniqueChars.push({ char: ch, isSurname: treatFirstAsSurname && idx === 0 });
+      }
+    });
+
+    if (uniqueChars.length === 0) {
+      box.innerHTML = `<p class="zhuyin-override-title">輸入中文字後，此處可手動微調破音字注音。</p>`;
+      return;
+    }
+
+    const pills = uniqueChars.slice(0, 14).map(({ char, isSurname }) => {
+      const zy = window.WorksheetData.getCharZhuyin(char, {
+        isSurname,
+        overrides: state.zhuyinOverrides
+      });
+      return `
+        <div class="zhuyin-edit-item">
+          <span class="zhuyin-edit-char">${char}</span>
+          <input type="text" class="zhuyin-edit-input" data-char="${char}" value="${zy}" placeholder="注音" title="可手動修改「${char}」的注音（含聲調 ˊ ˇ ˋ ˙）" />
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="zhuyin-override-title">💡 自動配對注音（遇到破音姓氏或特殊讀音可直接點擊修改）：</div>
+      <div class="zhuyin-pills">${pills}</div>
+    `;
+
+    box.querySelectorAll('.zhuyin-edit-input').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const ch = inp.dataset.char;
+        const val = inp.value.trim();
+        if (val) {
+          state.zhuyinOverrides[ch] = val;
+        } else {
+          delete state.zhuyinOverrides[ch];
+        }
+        scheduleRender();
+      });
+    });
+  }
+
+  /* ---------- 渲染排程 ---------- */
+  function scheduleRender() {
+    if (renderTimer) cancelAnimationFrame(renderTimer);
+    renderTimer = requestAnimationFrame(() => {
+      const totalPages = window.WorksheetGenerator.renderSheets(sheetsContainer, state);
+      window.DrawingManager.initCanvases(sheetsContainer);
+      pageCountHint.textContent = `📄 目前共 ${totalPages} 頁 A4 標準字帖（列印時請確認邊界設為「無」並勾選「背景圖形」）`;
+    });
+  }
+
+  /* ---------- 模式切換與預設標題同步 ---------- */
+  const MODE_DEFAULT_TITLES = {
+    prewriting: '快樂運筆練習單',
+    name: '練習寫我的名字',
+    zhuyin: 'ㄅㄆㄇ注音練習單',
+    chinese: '幼幼國字描紅練習',
+    english: 'ABC 英文四線格練習',
+    number: '123 數字與數量練習'
+  };
+
+  function switchMode(newMode) {
+    const prevDefaultTitle = MODE_DEFAULT_TITLES[state.mode];
+    state.mode = newMode;
+
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      const active = btn.dataset.mode === newMode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    document.querySelectorAll('.mode-panel').forEach((panel) => {
+      panel.classList.toggle('hidden', panel.id !== `panel-${newMode}`);
+    });
+
+    const titleInput = document.getElementById('sheetTitleInput');
+    if (titleInput && (titleInput.value === prevDefaultTitle || !titleInput.value.trim())) {
+      titleInput.value = MODE_DEFAULT_TITLES[newMode];
+      state.sheetTitle = titleInput.value;
+    }
+
+    if (newMode === 'name') {
+      refreshZhuyinOverrideEditor('nameZhuyinEditor', state.childName, true);
+    } else if (newMode === 'chinese') {
+      refreshZhuyinOverrideEditor('chineseZhuyinEditor', state.chineseText, false);
+    }
+
+    scheduleRender();
+  }
+
+  /* ---------- 語音朗讀 (Web Speech API) ---------- */
+  function speakText(text, lang = 'zh-TW') {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = 0.85; // 放慢語速適合學齡前幼兒跟讀
+    utter.pitch = 1.08;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakCurrentSheetSummary() {
+    if (state.mode === 'name') {
+      speakText(`小朋友好，我們一起來練習寫你的名字：${state.childName}`, 'zh-TW');
+    } else if (state.mode === 'prewriting') {
+      speakText('跟著紅色的起點圓點，慢慢把線條描起來吧！', 'zh-TW');
+    } else if (state.mode === 'zhuyin') {
+      const syms = Array.from(state.zhuyinText).filter((s) => window.WorksheetData.isZhuyinChar(s)).slice(0, 12);
+      const phonetic = syms.map((s) => window.WorksheetData.ZHUYIN_SPEECH[s] || s).join('，');
+      speakText(phonetic, 'zh-TW');
+    } else if (state.mode === 'chinese') {
+      speakText(state.chineseText.slice(0, 16).split('').join('，'), 'zh-TW');
+    } else if (state.mode === 'english') {
+      speakText(state.englishText.slice(0, 26).split('').join(', '), 'en-US');
+    } else if (state.mode === 'number') {
+      speakText(state.numberText, 'zh-TW');
+    }
+  }
+
+  /* ---------- 國字筆順動畫與互動描寫彈窗 ---------- */
+  function openStrokeModal(char, zhuyin) {
+    currentModalChar = char;
+    const modal = document.getElementById('strokeModal');
+    const titleEl = document.getElementById('modalCharTitle');
+    const zyEl = document.getElementById('modalZhuyinBadge');
+    const metaEl = document.getElementById('modalStrokeCount');
+    const feedbackEl = document.getElementById('modalQuizFeedback');
+    const target = document.getElementById('hanziWriterTarget');
+
+    modal.classList.remove('hidden');
+    titleEl.textContent = `「${char}」筆順動畫小教室`;
+    zyEl.textContent = zhuyin ? `注音：${zhuyin}` : '';
+    feedbackEl.textContent = '';
+    target.innerHTML = '';
+
+    speakText(char, 'zh-TW');
+
+    if (window.HanziWriter && typeof window.HanziWriter.create === 'function') {
+      const data = window.StrokeLibrary.getHanziData(char);
+      metaEl.textContent = data && data.strokes ? `總筆畫：共 ${data.strokes.length} 畫` : '載入筆順動畫中...';
+
+      activeWriterInstance = window.HanziWriter.create(target, char, {
+        width: 200,
+        height: 200,
+        padding: 12,
+        showOutline: true,
+        strokeAnimationSpeed: 0.9,
+        delayBetweenStrokes: 260,
+        strokeColor: '#1e293b',
+        radicalColor: '#ea580c',
+        outlineColor: '#cbd5e1',
+        drawingWidth: 22,
+        onLoadCharDataSuccess(loadedData) {
+          metaEl.textContent = `總筆畫：共 ${loadedData.strokes.length} 畫`;
+          activeWriterInstance.animateCharacter();
+        }
+      });
+    } else {
+      target.innerHTML = `<span style="font-family:var(--font-kaiti);font-size:130px;color:#1e293b;">${char}</span>`;
+      metaEl.textContent = '目前為離線模式，顯示標準楷體字形';
+    }
+  }
+
+  /* ---------- 完成練習慶祝紙花與蓋好棒章 ---------- */
+  function triggerCelebration() {
+    // 自動點亮所有星星並蓋上「超棒！」紅印章
+    document.querySelectorAll('.reward-star-svg').forEach((el) => el.classList.add('colored'));
+    document.querySelectorAll('.stamp-circle').forEach((el) => {
+      el.classList.add('stamped');
+      el.textContent = '超棒👍';
+    });
+
+    speakText('哇！你寫得好認真，超級棒喔！', 'zh-TW');
+
+    const container = document.getElementById('confettiContainer');
+    if (!container) return;
+    const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'];
+    for (let i = 0; i < 48; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = `${Math.random() * 100}vw`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${(Math.random() * 0.6).toFixed(2)}s`;
+      piece.style.animationDuration = `${(1.8 + Math.random() * 1.1).toFixed(2)}s`;
+      container.appendChild(piece);
+      setTimeout(() => piece.remove(), 3200);
+    }
+  }
+
+  /* ---------- 切換螢幕描寫模式 ---------- */
+  function toggleTouchMode(forceState) {
+    state.touchMode = typeof forceState === 'boolean' ? forceState : !state.touchMode;
+    document.body.classList.toggle('touch-mode-active', state.touchMode);
+    touchToolbar.classList.toggle('hidden', !state.touchMode);
+    btnToggleTouchMode.classList.toggle('active-mode', state.touchMode);
+    touchModeLabel.textContent = state.touchMode ? '返回字帖設定' : '進入螢幕描寫模式';
+
+    // 版面寬度改變後重新校準畫布座標
+    setTimeout(() => {
+      window.DrawingManager.initCanvases(sheetsContainer);
+    }, 60);
+  }
+
+  /* ---------- 綁定所有 UI 控制事件 ---------- */
+  function bindEvents() {
+    // 1. 模式切換 Tabs
+    document.querySelectorAll('.mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchMode(tab.dataset.mode));
+    });
+
+    // 2. 運筆線條快速分類按鈕
+    document.querySelectorAll('[data-prewriting-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-prewriting-preset]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const group = btn.dataset.prewritingPreset;
+        state.selectedPrewritingIds = window.StrokeLibrary.PREWRITING_PATTERNS
+          .filter((p) => p.groups.includes(group))
+          .map((p) => p.id);
+
+        document.querySelectorAll('#prewritingCheckboxes input[type="checkbox"]').forEach((chk) => {
+          chk.checked = state.selectedPrewritingIds.includes(chk.value);
+        });
+        scheduleRender();
+      });
+    });
+
+    // 3. 通用範本 Chip 按鈕
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('.preset-row');
+        if (parent) parent.querySelectorAll('.chip-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const key = btn.dataset.preset;
+        const val = window.WorksheetData.PRESETS[key] || '';
+
+        if (key.startsWith('zhuyin_')) {
+          document.getElementById('zhuyinInput').value = val;
+          state.zhuyinText = val;
+        } else if (key.startsWith('cn_')) {
+          document.getElementById('chineseInput').value = val;
+          state.chineseText = val;
+          refreshZhuyinOverrideEditor('chineseZhuyinEditor', val, false);
+        } else if (key.startsWith('en_')) {
+          document.getElementById('englishInput').value = val;
+          state.englishText = val;
+        } else if (key.startsWith('num_')) {
+          document.getElementById('numberInput').value = val;
+          state.numberText = val;
+        }
+        scheduleRender();
+      });
+    });
+
+    // 4. 各文字輸入框即時連動
+    const childNameInput = document.getElementById('childNameInput');
+    const headerNameInput = document.getElementById('headerNameInput');
+
+    childNameInput.addEventListener('input', () => {
+      state.childName = childNameInput.value;
+      // 貼心同步至右上角姓名欄
+      headerNameInput.value = childNameInput.value;
+      state.headerName = childNameInput.value;
+      refreshZhuyinOverrideEditor('nameZhuyinEditor', state.childName, true);
+      scheduleRender();
+    });
+
+    document.getElementById('btnSpeakName').addEventListener('click', () => {
+      speakText(state.childName || '小朋友', 'zh-TW');
+    });
+
+    document.getElementById('namePracticeLayout').addEventListener('change', (e) => {
+      state.nameLayout = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('englishNicknameInput').addEventListener('input', (e) => {
+      state.englishNickname = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('zhuyinInput').addEventListener('input', (e) => {
+      state.zhuyinText = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('chineseInput').addEventListener('input', (e) => {
+      state.chineseText = e.target.value;
+      refreshZhuyinOverrideEditor('chineseZhuyinEditor', state.chineseText, false);
+      scheduleRender();
+    });
+
+    document.getElementById('englishInput').addEventListener('input', (e) => {
+      state.englishText = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('numberInput').addEventListener('input', (e) => {
+      state.numberText = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('chkShowCountDots').addEventListener('change', (e) => {
+      state.showCountDots = e.target.checked;
+      scheduleRender();
+    });
+
+    // 5. 格線、描紅比例與輔助設定
+    document.getElementById('cellSizeSelect').addEventListener('change', (e) => {
+      state.cellSize = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('gridTypeSelect').addEventListener('change', (e) => {
+      state.gridType = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('rowFillMode').addEventListener('change', (e) => {
+      state.rowFillMode = e.target.value;
+      scheduleRender();
+    });
+
+    document.getElementById('traceStyleSelect').addEventListener('change', (e) => {
+      state.traceStyle = e.target.value;
+      scheduleRender();
+    });
+
+    const traceCountRange = document.getElementById('traceCountRange');
+    const traceCountBadge = document.getElementById('traceCountBadge');
+    traceCountRange.addEventListener('input', () => {
+      const v = Number(traceCountRange.value);
+      state.traceCount = v;
+      traceCountBadge.textContent = v >= 10 ? '全部描紅（學齡前推薦）' : `前 ${v} 格描紅＋後空白練習`;
+      scheduleRender();
+    });
+
+    const traceOpacityRange = document.getElementById('traceOpacityRange');
+    const traceOpacityBadge = document.getElementById('traceOpacityBadge');
+    traceOpacityRange.addEventListener('input', () => {
+      const pct = Number(traceOpacityRange.value);
+      state.traceOpacity = pct / 100;
+      const desc = pct <= 25 ? '極淺' : pct <= 45 ? '適中' : '明顯';
+      traceOpacityBadge.textContent = `${pct}% ${desc}`;
+      scheduleRender();
+    });
+
+    document.getElementById('chkStartDot').addEventListener('change', (e) => {
+      state.showStartDot = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('chkStrokeOrder').addEventListener('change', (e) => {
+      state.showStrokeOrder = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('chkShowZhuyin').addEventListener('change', (e) => {
+      state.showZhuyin = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('chkFirstSolid').addEventListener('change', (e) => {
+      state.firstSolid = e.target.checked;
+      scheduleRender();
+    });
+
+    // 6. 頁首與獎勵區
+    document.getElementById('sheetTitleInput').addEventListener('input', (e) => {
+      state.sheetTitle = e.target.value;
+      scheduleRender();
+    });
+    headerNameInput.addEventListener('input', (e) => {
+      state.headerName = e.target.value;
+      scheduleRender();
+    });
+    document.getElementById('chkTraceHeaderName').addEventListener('change', (e) => {
+      state.traceHeaderName = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('chkShowDate').addEventListener('change', (e) => {
+      state.showDate = e.target.checked;
+      scheduleRender();
+    });
+    document.getElementById('rewardTypeSelect').addEventListener('change', (e) => {
+      state.rewardType = e.target.value;
+      scheduleRender();
+    });
+
+    // 7. 頂部列印、存圖與螢幕描寫切換
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btnDownloadImage').addEventListener('click', () => {
+      const firstSheet = sheetsContainer.querySelector('.a4-sheet');
+      const safeTitle = (state.sheetTitle || '幼幼字帖').replace(/[\\/:*?"<>|]/g, '');
+      window.DrawingManager.exportFirstSheetAsPng(firstSheet, `${safeTitle}.png`);
+    });
+
+    btnToggleTouchMode.addEventListener('click', () => toggleTouchMode());
+    document.getElementById('btnExitTouch').addEventListener('click', () => toggleTouchMode(false));
+
+    // 8. 觸控描寫畫筆工具列事件
+    document.querySelectorAll('.color-swatch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach((s) => s.classList.remove('active'));
+        document.getElementById('btnEraser').classList.remove('active');
+        sw.classList.add('active');
+        window.DrawingManager.setColor(sw.dataset.color);
+      });
+    });
+
+    document.querySelectorAll('.size-btn').forEach((sb) => {
+      sb.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('active'));
+        sb.classList.add('active');
+        window.DrawingManager.setSize(sb.dataset.size);
+      });
+    });
+
+    const btnEraser = document.getElementById('btnEraser');
+    btnEraser.addEventListener('click', () => {
+      const next = !btnEraser.classList.contains('active');
+      btnEraser.classList.toggle('active', next);
+      if (next) {
+        document.querySelectorAll('.color-swatch').forEach((s) => s.classList.remove('active'));
+      }
+      window.DrawingManager.setEraser(next);
+    });
+
+    document.getElementById('btnUndo').addEventListener('click', () => {
+      window.DrawingManager.undoLast();
+    });
+
+    document.getElementById('btnClearCanvas').addEventListener('click', () => {
+      window.DrawingManager.clearAll();
+    });
+
+    document.getElementById('btnSpeakSheet').addEventListener('click', speakCurrentSheetSummary);
+    document.getElementById('btnCelebrate').addEventListener('click', triggerCelebration);
+
+    // 9. 字帖內部互動點擊（在非畫筆模式下：點國字開筆順動畫、點英數唸發音、點星星塗色）
+    sheetsContainer.addEventListener('click', (e) => {
+      if (state.touchMode) return;
+
+      const star = e.target.closest('.reward-star-svg');
+      if (star) {
+        star.classList.toggle('colored');
+        return;
+      }
+
+      const stamp = e.target.closest('.stamp-circle');
+      if (stamp) {
+        stamp.classList.toggle('stamped');
+        stamp.textContent = stamp.classList.contains('stamped') ? '超棒👍' : '蓋章';
+        return;
+      }
+
+      const unit = e.target.closest('.practice-unit');
+      if (!unit) return;
+      if (unit.dataset.hanzi) {
+        openStrokeModal(unit.dataset.hanzi, unit.dataset.zhuyin || '');
+      } else if (unit.dataset.speak) {
+        const txt = unit.dataset.speak;
+        if (/[A-Za-z]/.test(txt)) {
+          speakText(txt, 'en-US');
+        } else if (window.WorksheetData.isZhuyinChar(txt)) {
+          speakText(window.WorksheetData.ZHUYIN_SPEECH[txt] || txt, 'zh-TW');
+        } else {
+          speakText(txt, 'zh-TW');
+        }
+      }
+    });
+
+    // 10. 筆順彈窗按鈕
+    const modal = document.getElementById('strokeModal');
+    const feedbackEl = document.getElementById('modalQuizFeedback');
+    document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    document.getElementById('btnReplayStroke').addEventListener('click', () => {
+      feedbackEl.textContent = '';
+      if (activeWriterInstance) activeWriterInstance.animateCharacter();
+    });
+
+    document.getElementById('btnQuizStroke').addEventListener('click', () => {
+      if (!activeWriterInstance) return;
+      feedbackEl.textContent = '請直接在左邊方框裡照著筆畫順序描寫看看喔！';
+      activeWriterInstance.quiz({
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onComplete() {
+          feedbackEl.textContent = '🎉 太棒了！筆順完全正確喔！';
+          speakText('太棒了，筆順完全正確！', 'zh-TW');
+        }
+      });
+    });
+
+    document.getElementById('btnSpeakModalChar').addEventListener('click', () => {
+      if (currentModalChar) speakText(currentModalChar, 'zh-TW');
+    });
+  }
+
+  /* ---------- 啟動初始化 ---------- */
+  function bootstrap() {
+    initPrewritingChecklist();
+    initZhuyinQuickPicker();
+    bindEvents();
+
+    // 當非同步漢字筆順載入完成時自動重繪字帖，補齊精準中心虛線與分步筆順
+    window.StrokeLibrary.setOnHanziLoaded(() => {
+      scheduleRender();
+    });
+
+    // 初次渲染 + 待外部 CDN 腳本 (defer) 就緒後再刷一次確保拼音與筆順完整套用
+    scheduleRender();
+    window.addEventListener('load', () => {
+      scheduleRender();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
+  }
+})();
+
+  </script>
+</body>
+</html>
